@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOUR NAME — Photographer &amp; Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-home: #ECEAE4;
+      --bg-about: #F8F6F1;
+      --text-primary: #2B1B18;
+      --text-about: #2B1B18;
+      --accent: #C55347;
+      --accent-soft: #DCEBE7;
+      --grid-gap: 7.11px;
+    }
+
+    body.wada-lavender {
+      --bg-home: #EFEBEE;
+      --bg-about: #F8F6F7;
+      --text-primary: #231F24;
+      --text-about: #231F24;
+      --accent: #C55347;
+      --accent-soft: #C0A9B3;
+    }
+
+    body.wada-indigo {
+      --bg-home: #F5F1DF;
+      --bg-about: #FAF8EE;
+      --text-primary: #0D2B52;
+      --text-about: #0D2B52;
+      --accent: #C27544;
+      --accent-soft: #FAED8F;
+    }
+
+    body.wada-botanical {
+      --bg-home: #EAE8E0;
+      --bg-about: #F6F5F0;
+      --text-primary: #1E2C21;
+      --text-about: #1E2C21;
+      --accent: #56AA69;
+      --accent-soft: #E6DFC8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--text-primary);
+      background-color: var(--bg-home);
+      transition: background-color 0.25s ease;
+    }
+
+    body.view-about { background-color: var(--bg-about); }
+    .site-header { padding-bottom: 18px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+    .gallery-item { background: var(--accent-soft); outline: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
+    #footerSelected, #footerLinks { border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); padding-top: 14px; }
+    .nav-btn.is-active { color: var(--accent); }
+
+    body.dark-mode {
+      --bg-home: #121110;
+      --bg-about: #0B0A0A;
+      --text-primary: #F2EFE9;
+      --text-about: #EBE7DF;
+      --accent: #D96B5E;
+      --accent-soft: #262220;
+    }
+
+
+    .gilden-hero {
+      padding: 28px 0 56px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gilden-watermark-name {
+      font-family: "Syne", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      font-size: clamp(44px, 12.5vw, 170px);
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--text-primary);
+      opacity: 0.16;
+      position: relative;
+      z-index: 1;
+      user-select: none;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .gilden-hero-photo-wrap {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 820px;
+      margin: -18px auto 0 auto;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--accent-soft);
+    }
+    .gilden-hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gilden-about-block {
+      margin: 52px auto 12px auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gilden-about-label {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .gilden-role-lines {
+      font-family: "Syne", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    @keyframes fashionReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fashion-enter {
+      animation: fashionReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .nav-btn {
+      position: relative;
+    }
+
+    .nav-btn::after,
+    .footer-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .footer-link {
+      position: relative;
+    }
+
+    .nav-btn:hover::after,
+    .footer-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    body.dark-mode .gallery-item { background: #1F1F1F; }
+    body.dark-mode .toast-pill { background-color: #F2F2F2; color: #111111; }
+
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .site-header {
+        display: grid;
+        grid-template-columns: max-content 1fr max-content;
+        align-items: center;
+        column-gap: 24px;
+        text-align: left;
+      }
+    }
+
+    .site-title {
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .site-subtitle {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--accent);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+
+
+    .gallery-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--grid-gap);
+    }
+
+    .gallery-row {
+      display: flex;
+      gap: var(--grid-gap);
+      width: 100%;
+    }
+
+    .gallery-item {
+      position: relative;
+      display: block;
+      padding: 0;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      overflow: hidden;
+      cursor: pointer;
+      background: #DCDCDC;
+      flex-shrink: 0;
+    }
+
+    .gallery-item {
+      opacity: 0;
+      animation: fashionReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 16px 14px;
+      background: linear-gradient(to top, rgba(18, 16, 15, 0.72), transparent);
+      color: #F8F6F1;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .gallery-item:hover .gallery-caption-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-hero {
+      font-size: clamp(2.5rem, 6vw, 5.25rem);
+      line-height: 0.95;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text-about);
+    }
+
+    .about-body {
+      font-size: clamp(1.375rem, 2.8vw, 2.625rem);
+      line-height: 1.12;
+      font-weight: 400;
+      color: var(--text-about);
+    }
+
+    .admin-tab-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      border: 1px solid #E5E5E5;
+      background: #FFFFFF;
+      color: #525252;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: #040404;
+      color: #FFFFFF;
+      border-color: #040404;
+    }
+
+    .rich-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #a3a3a3;
+      pointer-events: none;
+    }
+    .rich-editor b, .rich-editor strong { font-weight: 700; }
+    .rich-editor i, .rich-editor em { font-style: italic; }
+
+    .toast-pill {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: #262626;
+      color: #FFFFFF;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-10{z-index:10}.z-50{z-index:50}.m-0{margin:0px}.mx-auto{margin-left:auto;margin-right:auto}.mt-1{margin-top:0.25rem}.mt-8{margin-top:2rem}.mb-4{margin-bottom:1rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-7{height:1.75rem}.h-10{height:2.5rem}.max-h-\[60vh\]{max-height:60vh}.max-h-\[80vh\]{max-height:80vh}.min-h-screen{min-height:100vh}.min-h-\[16px\]{min-height:16px}.min-h-\[100px\]{min-height:100px}.w-7{width:1.75rem}.w-full{width:100%}.w-10{width:2.5rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-\[1265px\]{max-width:1265px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-16{gap:4rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.self-start{align-self:flex-start}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.whitespace-pre-wrap{white-space:pre-wrap}.border{border-width:1px}.border-0{border-width:0px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#040404\]{--tw-border-opacity:1;border-color:rgb(4 4 4 / var(--tw-border-opacity, 1))}.border-current{border-color:currentColor}.border-neutral-200{--tw-border-opacity:1;border-color:rgb(229 229 229 / var(--tw-border-opacity, 1))}.border-neutral-300{--tw-border-opacity:1;border-color:rgb(212 212 212 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.bg-\[\#040404\]{--tw-bg-opacity:1;background-color:rgb(4 4 4 / var(--tw-bg-opacity, 1))}.bg-black\/5{background-color:rgb(0 0 0 / 0.05)}.bg-neutral-100{--tw-bg-opacity:1;background-color:rgb(245 245 245 / var(--tw-bg-opacity, 1))}.bg-neutral-50{--tw-bg-opacity:1;background-color:rgb(250 250 250 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-0{padding:0px}.p-0\.5{padding:0.125rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-3{padding-bottom:0.75rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[18px\]{font-size:18px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.05\]{line-height:1.05}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#040404\]{--tw-text-opacity:1;color:rgb(4 4 4 / var(--tw-text-opacity, 1))}.text-inherit{color:inherit}.text-neutral-500{--tw-text-opacity:1;color:rgb(115 115 115 / var(--tw-text-opacity, 1))}.text-neutral-600{--tw-text-opacity:1;color:rgb(82 82 82 / var(--tw-text-opacity, 1))}.text-neutral-700{--tw-text-opacity:1;color:rgb(64 64 64 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.no-underline{-webkit-text-decoration-line:none;text-decoration-line:none}.underline-offset-4{text-underline-offset:4px}.opacity-60{opacity:0.6}.opacity-70{opacity:0.7}.opacity-75{opacity:0.75}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-current:hover{border-color:currentColor}.hover\:bg-neutral-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 245 / var(--tw-bg-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:opacity-100:hover{opacity:1}.focus\:border-neutral-500:focus{--tw-border-opacity:1;border-color:rgb(115 115 115 / var(--tw-border-opacity, 1))}.disabled\:opacity-40:disabled{opacity:0.4}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 768px){.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:gap-24{gap:6rem}.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.md\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.md\:py-8{padding-top:2rem;padding-bottom:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:gap-16{gap:4rem}}</style></head>
+<body class="min-h-screen overflow-x-hidden">
+  <div class="mx-auto flex min-h-screen max-w-[1265px] flex-col justify-between px-6 py-6 md:px-10 md:py-10 gap-12">
+    <!-- Header -->
+    <header class="site-header">
+      <button id="brandBtn" class="site-title text-left bg-transparent border-0 p-0 cursor-pointer" type="button">YOUR NAME</button>
+      <div id="roleDisplay" class="site-subtitle">Photographer &amp; Designer</div>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <button id="navHome" class="nav-btn" type="button" data-i18n="navHome">Home</button>
+        <button id="navAbout" class="nav-btn" type="button" data-i18n="navAbout">About</button>
+        <button id="navContact" class="nav-btn" type="button" data-i18n="navContact">Contact</button>
+        <button id="themeToggleBtn" class="nav-btn" type="button" aria-label="Toggle dark mode">Dark</button>
+        <button id="langToggleBtn" class="nav-btn" type="button" aria-label="Toggle language">KO</button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Home View -->
+            <section id="homeView" aria-label="Portfolio Gallery">
+        <div id="gildenHero" class="gilden-hero fashion-enter">
+          <div id="heroWatermarkName" class="gilden-watermark-name">YOUR NAME</div>
+          <div class="gilden-hero-photo-wrap">
+            <img id="heroMainImg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22900%22%20viewBox%3D%220%200%201200%20900%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%232B2B2B%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2248%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23EAEAEA%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%3EMAIN%20HERO%20PHOTO%20(4%3A3)%3C%2Ftext%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2255%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23999999%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2215%22%3EUpload%20in%20Admin%20%E2%86%92%20Colors%20%26amp%3B%20General%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Main Hero Portrait">
+          </div>
+          <div class="gilden-about-block">
+            <div class="gilden-about-label">ABOUT ME</div>
+            <div id="heroRoleLines" class="gilden-role-lines">
+              <div>Photographer</div>
+              <div>Content Creator</div>
+              <div>Art Director</div>
+            </div>
+          </div>
+        </div>
+        <div id="galleryGrid" class="gallery-container"><div class="gallery-row"><button type="button" class="gallery-item" aria-label="View Work 01" style="width: 284.593px; height: 379.458px;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23DCDCDC%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E01%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 01"></button><button type="button" class="gallery-item" aria-label="View Work 02" style="width: 284.593px; height: 379.458px;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D4D4D4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E02%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 02"></button><button type="button" class="gallery-item" aria-label="View Work 03" style="width: 284.593px; height: 379.458px;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23CCCCCC%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E03%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 03"></button></div><div class="gallery-row"><button type="button" class="gallery-item" aria-label="View Work 04" style="width: 430.445px; height: 286.963px;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D8D8D8%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E04%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 04"></button><button type="button" class="gallery-item" aria-label="View Work 05" style="width: 430.445px; height: 286.963px;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23CECECE%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E05%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 05"></button></div><div class="gallery-row"><button type="button" class="gallery-item" aria-label="View Work 06" style="width: 660px; height: 440px;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D4D4D4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E06%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 06"></button></div></div>
+      </section>
+
+      <!-- Project / Blog Post Detail View -->
+      <section id="projectDetailView" class="hidden py-2 md:py-6" aria-label="Project Post">
+        <div class="mx-auto max-w-5xl flex flex-col gap-8">
+          <div class="flex items-center justify-between text-sm">
+            <button id="detailBackBtn" type="button" class="nav-btn text-sm" data-i18n="backToGallery">← Back to Gallery</button>
+            <div class="flex items-center gap-4">
+              <button id="detailPrevBtn" type="button" class="nav-btn text-sm" data-i18n="prev">← Prev</button>
+              <button id="detailNextBtn" type="button" class="nav-btn text-sm" data-i18n="next">Next →</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h1 id="detailTitle" class="text-2xl md:text-4xl font-bold tracking-tight m-0"></h1>
+              <p id="detailSubtitle" class="mt-1 text-base md:text-lg opacity-70 m-0"></p>
+            </div>
+            <span id="detailDate" class="text-sm opacity-60"></span>
+          </div>
+
+          <div id="detailLayoutContainer" class="flex flex-col gap-8">
+            <div id="detailFinalCol" class="flex flex-col gap-4">
+              <span class="text-xs uppercase tracking-widest opacity-60" data-i18n="finalWork">Final Work</span>
+              <img id="detailFinalImg" src="" alt="" class="w-full max-h-[80vh] object-contain bg-black/5">
+              <p id="detailSummary" class="text-base md:text-lg leading-relaxed whitespace-pre-line m-0 pt-2"></p>
+            </div>
+
+            <div id="detailStoryCol" class="border-t border-current/20 pt-6">
+              <button id="toggleWipBtn" type="button" class="group flex w-full items-center justify-between border border-current/25 px-6 py-4 text-left bg-transparent text-inherit cursor-pointer transition-colors hover:border-current">
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-base md:text-lg font-medium tracking-tight" data-i18n="wipTitle">Work in Progress &amp; Notes</span>
+                  <span class="text-xs opacity-60" data-i18n="wipSub">Read the story, reflections, and creative process</span>
+                </div>
+                <span id="toggleWipArrow" class="text-lg font-light">+</span>
+              </button>
+
+              <div id="wipContentPanel" class="hidden mt-8 flex flex-col gap-8">
+                <div id="detailBlocksContainer" class="flex flex-col gap-6"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About View -->
+      <section id="aboutView" class="hidden py-4 md:py-8" aria-label="About">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7 flex flex-col gap-10">
+            <h1 id="aboutHeroDisplay" class="about-hero">Hi. Right now this page is talking to you. Soon it'll be talking about you.</h1>
+            <p id="aboutBioDisplay" class="about-body">Here's the deal: this portfolio is a horizontal gallery with space for your story. Replace the placeholder copy, drop in your own work, and make it yours.</p>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-8">
+            <h2 class="about-body" data-i18n="selectedHighlights">Selected Highlights:</h2>
+            <ul id="aboutListDisplay" class="about-body flex flex-col gap-6 list-none p-0 m-0"><li><a href="https://example.com" target="_blank" rel="noopener noreferrer" class="footer-link no-underline text-inherit">Client or Studio Name</a></li><li><a href="https://example.com" target="_blank" rel="noopener noreferrer" class="footer-link no-underline text-inherit">Editorial Feature</a></li><li>Exhibition or Award</li><li>Available for commissions</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact View -->
+      <section id="contactView" class="hidden py-4 md:py-8" aria-label="Contact">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7 flex flex-col gap-8">
+            <h1 id="contactHeroDisplay" class="about-hero">Let's work together.</h1>
+            <p id="contactSubDisplay" class="about-body">Available for select commissions, collaborations, and inquiries.</p>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-6 justify-center">
+            <a id="contactLinkedinLink" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 text-2xl md:text-3xl font-normal no-underline text-inherit hover:underline underline-offset-4">
+              <svg class="w-7 h-7 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a id="contactInstagramLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 text-2xl md:text-3xl font-normal no-underline text-inherit hover:underline underline-offset-4">
+              <svg class="w-7 h-7 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <a id="contactEmailLink" href="mailto:hello@yourdomain.com" class="flex items-center gap-4 text-2xl md:text-3xl font-normal no-underline text-inherit hover:underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                <svg class="w-7 h-7 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span id="contactEmailText">hello@yourdomain.com</span>
+              </a>
+              <button id="contactCopyEmailBtn" type="button" class="border border-current px-3 py-1 text-xs uppercase tracking-wider bg-transparent cursor-pointer text-inherit opacity-75 hover:opacity-100" data-i18n="copy">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex flex-col gap-16 md:gap-24 pt-6">
+      <div class="flex flex-col gap-4 text-[18px] leading-[1.05] md:flex-row md:items-center md:justify-between">
+        <div class="flex flex-wrap items-center gap-6">
+          <div id="footerSocialLinks" class="flex flex-wrap items-center gap-6"><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-link no-underline text-inherit">Instagram</a><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-link no-underline text-inherit">LinkedIn</a><a href="https://example.com" target="_blank" rel="noopener noreferrer" class="footer-link no-underline text-inherit">Resume</a></div>
+          <button id="footerContactBtn" type="button" class="nav-btn" data-i18n="getInTouch">Get in touch</button>
+        </div>
+        <div id="copyrightDisplay" class="text-[#040404]">© 2026</div>
+        <div class="flex items-center gap-4">
+          <button id="openCustomizeBtn" type="button" class="nav-btn">Admin</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Full-Screen Admin Studio Workspace -->
+  <div id="customizeBackdrop" class="fixed inset-0 z-50 hidden overflow-y-auto bg-white text-[#040404]">
+    <div class="sticky top-0 z-10 border-b border-neutral-200 bg-white/95 backdrop-blur px-6 py-4">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-4">
+          <h2 class="text-lg font-bold uppercase tracking-tight m-0">Admin Studio</h2>
+          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Admin Sections">
+            <button type="button" class="admin-tab-btn active" data-tab="tabProjects" data-i18n="tabProjects">Home / Blog</button>
+            <button type="button" class="admin-tab-btn" data-tab="tabAbout" data-i18n="tabAbout">About</button>
+            <button type="button" class="admin-tab-btn" data-tab="tabContact" data-i18n="tabContact">Contact</button>
+            <button type="button" class="admin-tab-btn" data-tab="tabFooter" data-i18n="tabFooter">Footer</button>
+            <button type="button" class="admin-tab-btn" data-tab="tabGeneral" data-i18n="tabGeneral">Colors &amp; General</button>
+          </div>
+          <div class="flex items-center gap-1 border border-neutral-300 bg-neutral-100 p-0.5 text-xs">
+            <button id="adminLangEnBtn" type="button" class="px-2 py-1 font-medium cursor-pointer border-0 bg-[#040404] text-white">EN</button>
+            <button id="adminLangKoBtn" type="button" class="px-2 py-1 font-medium cursor-pointer border-0 bg-transparent text-neutral-700">KO</button>
+          </div>
+          <span id="autoSaveStatus" class="text-xs text-neutral-500">Saving...</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="undoBtn" type="button" class="border border-neutral-300 bg-white px-3 py-2 text-xs text-neutral-700 cursor-pointer disabled:opacity-40" title="Ctrl/Cmd + Z" data-i18n="undo">Undo</button>
+          <button id="redoBtn" type="button" class="border border-neutral-300 bg-white px-3 py-2 text-xs text-neutral-700 cursor-pointer disabled:opacity-40" title="Ctrl/Cmd + Shift + Z" data-i18n="redo" disabled="">Redo</button>
+          <button id="applyCustomizeBtn" type="button" class="bg-[#040404] px-4 py-2 text-xs font-medium text-white cursor-pointer border-0" data-i18n="applyChanges">Apply Changes</button>
+          <button id="downloadHtmlBtn" type="button" class="border border-[#040404] bg-white px-4 py-2 text-xs font-medium text-[#040404] cursor-pointer" data-i18n="downloadHtml">Download HTML File</button>
+          <button id="adminLogoutBtn" type="button" class="border border-neutral-300 bg-white px-3 py-2 text-xs text-neutral-700 cursor-pointer" data-i18n="signOut">Sign Out</button>
+          <button id="closeCustomizeBtn" type="button" class="border border-neutral-300 bg-white px-3 py-2 text-xs text-neutral-700 cursor-pointer" data-i18n="backToSite">Back to Site</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-6 py-8">
+      <!-- TAB 1: Home / Blog Studio -->
+      <div id="tabProjects" class="admin-tab-panel grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7 flex flex-col gap-4 border border-neutral-200 p-5 bg-neutral-50">
+          <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+            <span id="postEditorHeading" class="text-base font-bold" data-i18n="newPost">New Project / Blog Post</span>
+            <button id="cancelEditPostBtn" type="button" class="hidden text-xs underline text-neutral-600 bg-transparent border-0 p-0 cursor-pointer" data-i18n="cancelEdit">Cancel Edit</button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label class="flex flex-col gap-1 text-xs">
+              <span class="font-medium" data-i18n="labelTitle">Title</span>
+              <input id="projTitleInput" type="text" placeholder="Project title" class="border border-neutral-300 bg-white px-3 py-2 text-sm">
+            </label>
+            <label class="flex flex-col gap-1 text-xs">
+              <span class="font-medium" data-i18n="labelSubtitle">Subtitle (optional)</span>
+              <input id="projSubtitleInput" type="text" placeholder="Short subtitle or medium" class="border border-neutral-300 bg-white px-3 py-2 text-sm">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label class="flex flex-col gap-1 text-xs">
+              <span class="font-medium" data-i18n="labelDate">Date</span>
+              <input id="projDateInput" type="date" class="border border-neutral-300 bg-white px-3 py-2 text-sm">
+            </label>
+            <label class="flex flex-col gap-1 text-xs">
+              <span class="font-medium" data-i18n="labelPostLayout">Post Layout</span>
+              <select id="projLayoutInput" class="border border-neutral-300 bg-white px-3 py-2 text-sm">
+                <option value="stack">Editorial Stack (Collapsible Notes)</option>
+                <option value="open">Open Blog (All Sections Expanded)</option>
+                <option value="split">Split View (Final Left / Blog Right)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1 text-xs">
+            <span class="font-medium" data-i18n="labelFinalArt">Final Artwork (Main Grid Cover)</span>
+            <input id="projImageInput" type="file" accept="image/*" class="text-xs">
+          </label>
+
+          <label class="flex flex-col gap-1 text-xs">
+            <span class="font-medium" data-i18n="labelSummary">Artwork Description (Shown below Final Work)</span>
+            <textarea id="projSummaryInput" rows="3" placeholder="Brief overview of the artwork, year, medium, or concept..." class="border border-neutral-300 bg-white px-3 py-2 text-sm"></textarea>
+          </label>
+
+          <div class="flex flex-col gap-3 border-t border-neutral-200 pt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wide" data-i18n="blogSections">Blog Sections &amp; Process Blocks</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button id="addHeadingBlockBtn" type="button" class="border border-neutral-300 bg-white px-2.5 py-1 text-xs cursor-pointer hover:bg-neutral-100">+ Subtitle</button>
+                <button id="addTextBlockBtn" type="button" class="border border-neutral-300 bg-white px-2.5 py-1 text-xs cursor-pointer hover:bg-neutral-100">+ Paragraph</button>
+                <button id="addImageBlockBtn" type="button" class="border border-neutral-300 bg-white px-2.5 py-1 text-xs cursor-pointer hover:bg-neutral-100">+ Image</button>
+                <button id="addQuoteBlockBtn" type="button" class="border border-neutral-300 bg-white px-2.5 py-1 text-xs cursor-pointer hover:bg-neutral-100">+ Quote</button>
+                <button id="addDividerBlockBtn" type="button" class="border border-neutral-300 bg-white px-2.5 py-1 text-xs cursor-pointer hover:bg-neutral-100">+ Divider</button>
+              </div>
+            </div>
+            <input id="blockImageFileInput" type="file" accept="image/*" class="hidden">
+            <div id="postBlocksEditor" class="flex flex-col gap-3"><div class="border border-neutral-300 bg-white p-3 flex flex-col gap-2"><div class="flex items-center justify-between text-xs text-neutral-500"><span class="font-semibold uppercase">text</span><div class="flex items-center gap-1"><button type="button" title="Bold (select text)" class="border border-neutral-200 bg-white px-2 py-0.5 text-xs font-bold cursor-pointer hover:bg-neutral-100">B</button><button type="button" title="Italic (select text)" class="border border-neutral-200 bg-white px-2 py-0.5 text-xs italic cursor-pointer hover:bg-neutral-100">I</button><button type="button" title="Font Size 14px (select text)" class="border border-neutral-200 bg-white px-1.5 py-0.5 text-xs cursor-pointer hover:bg-neutral-100">S</button><button type="button" title="Font Size 17px (select text)" class="border border-neutral-200 bg-white px-1.5 py-0.5 text-xs cursor-pointer hover:bg-neutral-100">M</button><button type="button" title="Font Size 22px (select text)" class="border border-neutral-200 bg-white px-1.5 py-0.5 text-xs cursor-pointer hover:bg-neutral-100">L</button><button type="button" title="Font Size 28px (select text)" class="border border-neutral-200 bg-white px-1.5 py-0.5 text-xs cursor-pointer hover:bg-neutral-100">XL</button><button type="button" class="border border-neutral-200 px-1.5 py-0.5 bg-white cursor-pointer" disabled="">↑</button><button type="button" class="border border-neutral-200 px-1.5 py-0.5 bg-white cursor-pointer" disabled="">↓</button><button type="button" class="border border-red-200 text-red-600 px-1.5 py-0.5 bg-white cursor-pointer">×</button></div></div><div contenteditable="true" data-placeholder="Write your story here (drag text to style B / I / S·M·L·XL)..." class="rich-editor border border-neutral-200 px-3 py-2 w-full outline-none focus:border-neutral-500 whitespace-pre-wrap text-base min-h-[100px]">erkeret rngㅕㅎㄴㄷㅅㄱ구현하다<div><i>이탤릭</i></div><div><b>볼드</b></div></div></div></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="saveDraftBtn" type="button" class="w-full border border-[#040404] bg-white py-2.5 text-sm font-medium text-[#040404] cursor-pointer" data-i18n="saveDraft">Save Draft</button>
+            <button id="addProjectBtn" type="button" class="w-full bg-[#040404] py-2.5 text-sm font-medium text-white cursor-pointer border-0" data-i18n="savePublish">Save &amp; Publish</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="flex flex-col gap-2 border border-neutral-200 p-4">
+            <span class="text-sm font-bold" data-i18n="galleryLayoutLabel">Home Gallery Layout</span>
+            <select id="inputGalleryLayout" class="border border-neutral-300 bg-white px-3 py-2 text-sm">
+              <option value="justified">Justified Horizontal Grid (Template 1)</option>
+              <option value="cols-2">2-Column Equal Grid</option>
+              <option value="cols-3">3-Column Equal Grid</option>
+              <option value="single">Single Column Feed</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-3 border border-neutral-200 p-4">
+            <span class="text-sm font-bold" data-i18n="managePosts">Manage Posts (Public / Archive)</span>
+            <div id="adminProjectList" class="flex flex-col gap-2 max-h-[60vh] overflow-y-auto"><div class="flex items-center justify-between gap-2 border border-neutral-200 p-2 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23DCDCDC%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E01%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 01" class="h-10 w-10 object-cover flex-shrink-0 bg-neutral-100"><div class="min-w-0"><div class="font-medium truncate">Work 01</div><div class="text-emerald-700">Public</div></div></div><div class="flex items-center gap-1 flex-shrink-0"><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Edit</button><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Archive</button><button type="button" class="border border-red-200 text-red-600 px-2 py-1 text-xs cursor-pointer bg-white">Delete</button></div></div><div class="flex items-center justify-between gap-2 border border-neutral-200 p-2 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D4D4D4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E02%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 02" class="h-10 w-10 object-cover flex-shrink-0 bg-neutral-100"><div class="min-w-0"><div class="font-medium truncate">Work 02</div><div class="text-emerald-700">Public</div></div></div><div class="flex items-center gap-1 flex-shrink-0"><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Edit</button><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Archive</button><button type="button" class="border border-red-200 text-red-600 px-2 py-1 text-xs cursor-pointer bg-white">Delete</button></div></div><div class="flex items-center justify-between gap-2 border border-neutral-200 p-2 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23CCCCCC%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E03%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 03" class="h-10 w-10 object-cover flex-shrink-0 bg-neutral-100"><div class="min-w-0"><div class="font-medium truncate">Work 03</div><div class="text-emerald-700">Public</div></div></div><div class="flex items-center gap-1 flex-shrink-0"><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Edit</button><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Archive</button><button type="button" class="border border-red-200 text-red-600 px-2 py-1 text-xs cursor-pointer bg-white">Delete</button></div></div><div class="flex items-center justify-between gap-2 border border-neutral-200 p-2 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D8D8D8%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E04%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 04" class="h-10 w-10 object-cover flex-shrink-0 bg-neutral-100"><div class="min-w-0"><div class="font-medium truncate">Work 04</div><div class="text-emerald-700">Public</div></div></div><div class="flex items-center gap-1 flex-shrink-0"><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Edit</button><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Archive</button><button type="button" class="border border-red-200 text-red-600 px-2 py-1 text-xs cursor-pointer bg-white">Delete</button></div></div><div class="flex items-center justify-between gap-2 border border-neutral-200 p-2 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23CECECE%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E05%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 05" class="h-10 w-10 object-cover flex-shrink-0 bg-neutral-100"><div class="min-w-0"><div class="font-medium truncate">Work 05</div><div class="text-emerald-700">Public</div></div></div><div class="flex items-center gap-1 flex-shrink-0"><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Edit</button><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Archive</button><button type="button" class="border border-red-200 text-red-600 px-2 py-1 text-xs cursor-pointer bg-white">Delete</button></div></div><div class="flex items-center justify-between gap-2 border border-neutral-200 p-2 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D4D4D4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E06%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Work 06" class="h-10 w-10 object-cover flex-shrink-0 bg-neutral-100"><div class="min-w-0"><div class="font-medium truncate">Work 06</div><div class="text-emerald-700">Public</div></div></div><div class="flex items-center gap-1 flex-shrink-0"><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Edit</button><button type="button" class="border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white">Archive</button><button type="button" class="border border-red-200 text-red-600 px-2 py-1 text-xs cursor-pointer bg-white">Delete</button></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: About Page -->
+      <div id="tabAbout" class="admin-tab-panel hidden max-w-2xl flex flex-col gap-5">
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">About Headline</span>
+          <textarea id="inputAboutHero" rows="3" class="border border-neutral-300 px-3 py-2 text-sm">Hi. Right now this page is talking to you. Soon it'll be talking about you.</textarea>
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">About Bio</span>
+          <textarea id="inputAboutBio" rows="5" class="border border-neutral-300 px-3 py-2 text-sm">Here's the deal: this portfolio is a horizontal gallery with space for your story. Replace the placeholder copy, drop in your own work, and make it yours.</textarea>
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Highlights (Title | URL, one per line)</span>
+          <textarea id="inputHighlights" rows="5" placeholder="Title | https://example.com" class="border border-neutral-300 px-3 py-2 text-sm">Client or Studio Name | https://example.com
+Editorial Feature | https://example.com
+Exhibition or Award
+Available for commissions</textarea>
+          <span class="text-xs text-neutral-500">Add " | URL" after a title to make it a clickable link.</span>
+        </label>
+      </div>
+
+      <!-- TAB 3: Contact Page -->
+      <div id="tabContact" class="admin-tab-panel hidden max-w-2xl flex flex-col gap-5">
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Contact Headline</span>
+          <input id="inputContactHero" type="text" class="border border-neutral-300 px-3 py-2 text-sm" value="Let's work together.">
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Contact Intro</span>
+          <textarea id="inputContactSub" rows="2" class="border border-neutral-300 px-3 py-2 text-sm">Available for select commissions, collaborations, and inquiries.</textarea>
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Email</span>
+          <input id="inputEmail" type="email" class="border border-neutral-300 px-3 py-2 text-sm" value="hello@yourdomain.com">
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">LinkedIn URL</span>
+          <input id="inputContactLinkedin" type="url" class="border border-neutral-300 px-3 py-2 text-sm" value="https://linkedin.com">
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Instagram URL</span>
+          <input id="inputContactInstagram" type="url" class="border border-neutral-300 px-3 py-2 text-sm" value="https://instagram.com">
+        </label>
+      </div>
+
+      <!-- TAB 4: Footer -->
+      <div id="tabFooter" class="admin-tab-panel hidden max-w-2xl flex flex-col gap-5">
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Website &amp; SNS Links (Label | URL, one per line)</span>
+          <textarea id="inputSocialLinks" rows="6" placeholder="Instagram | https://instagram.com/yourhandle" class="border border-neutral-300 px-3 py-2 text-sm">Instagram | https://instagram.com
+LinkedIn | https://linkedin.com
+Resume | https://example.com</textarea>
+          <span class="text-xs text-neutral-500">Add, edit, or remove any Website or SNS links shown in the footer.</span>
+        </label>
+      </div>
+
+      <!-- TAB 5: General & Security -->
+      <div id="tabGeneral" class="admin-tab-panel hidden max-w-2xl flex flex-col gap-5">
+        <div class="flex flex-col gap-3 text-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-medium">Sanzo Wada Color Combinations (와다 산조 배색)</span>
+            <input id="wadaSearchInput" type="text" placeholder="Search palette..." class="border border-neutral-300 px-2.5 py-1 text-xs w-40" />
+          </div>
+
+          <!-- Live Color Preview Box -->
+          <div id="wadaPreviewCard" class="border border-neutral-300 p-5 transition-colors duration-300">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <div id="wadaPreviewTitle" class="text-xl font-bold tracking-tight uppercase">YOUR NAME — PREVIEW</div>
+                <p id="wadaPreviewSub" class="text-xs mt-1 opacity-80">Editorial typography &amp; Sanzo Wada color harmony preview.</p>
+              </div>
+              <span id="wadaPreviewAccent" class="px-3 py-1 text-xs font-medium text-white">Accent</span>
+            </div>
+            <div id="wadaPreviewChips" class="flex items-center gap-2 mt-4"></div>
+          </div>
+
+          <!-- Swatch Grid -->
+          <div id="wadaPaletteGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Name / Brand</span>
+          <input id="inputName" type="text" class="border border-neutral-300 px-3 py-2 text-sm" value="YOUR NAME">
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Role / Discipline (optional)</span>
+          <input id="inputRole" type="text" class="border border-neutral-300 px-3 py-2 text-sm" value="Photographer &amp; Designer">
+        </label>
+        <div class="border border-neutral-300 p-4 flex flex-col gap-3 bg-neutral-50">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold">Main Hero &amp; About Me (Gilden Style)</span>
+            <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+              <input id="inputShowHero" type="checkbox" checked>
+              <span>Show Hero Section</span>
+            </label>
+          </div>
+          <div class="flex flex-col gap-1 text-xs">
+            <span class="font-medium">Main Hero Photo (메인 사진)</span>
+            <div class="flex gap-2">
+              <input id="inputHeroImage" type="text" placeholder="Image URL or upload →" class="flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-xs">
+              <label class="px-3 py-1.5 border border-neutral-300 bg-white cursor-pointer hover:bg-neutral-100 shrink-0">
+                Upload
+                <input id="heroImageFile" type="file" accept="image/*" class="hidden">
+              </label>
+            </div>
+          </div>
+          <label class="flex flex-col gap-1 text-xs">
+            <span class="font-medium">About Me Role Lines (한 줄에 하나씩)</span>
+            <textarea id="inputHeroRoles" rows="3" class="border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-mono">Photographer
+Content Creator
+Art Director</textarea>
+          </label>
+        </div>
+        <div class="flex flex-col gap-2 text-sm border-t border-neutral-200 pt-4">
+          <span class="font-medium">Change Admin Password</span>
+          <input id="inputCurrentPw" type="password" placeholder="Current password" class="border border-neutral-300 px-3 py-2 text-sm">
+          <input id="inputNewPw" type="password" placeholder="New password (min 4 chars)" class="border border-neutral-300 px-3 py-2 text-sm">
+          <input id="inputConfirmPw" type="password" placeholder="Confirm new password" class="border border-neutral-300 px-3 py-2 text-sm">
+          <p id="pwMessage" class="text-xs text-neutral-600 min-h-[16px]"></p>
+          <button id="changePwBtn" type="button" class="self-start border border-[#040404] bg-white px-3 py-1.5 text-xs font-medium text-[#040404] cursor-pointer">Update Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 items-center justify-center bg-black/50 p-4 hidden" role="dialog" aria-modal="true" aria-label="Admin Sign In">
+    <div class="w-full max-w-sm bg-white p-6 text-[#040404] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-neutral-200 pb-3 mb-4">
+        <h2 class="text-base font-bold uppercase tracking-tight">Admin Sign In</h2>
+        <button id="closeLoginModalBtn" type="button" class="nav-btn text-sm">Close</button>
+      </div>
+      <form id="adminLoginForm" class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Username</span>
+          <input id="loginUsername" type="text" class="border border-neutral-300 px-3 py-2 text-sm" value="admin" required="">
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">Password</span>
+          <input id="loginPassword" type="password" placeholder="Enter password" class="border border-neutral-300 px-3 py-2 text-sm" required="">
+        </label>
+        <p id="loginError" class="text-xs text-red-600 min-h-[16px]"></p>
+        <button type="submit" class="w-full bg-[#040404] py-2.5 text-sm font-medium text-white cursor-pointer border-0">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastPill" class="toast-pill" role="status" aria-live="polite">Signed in as admin</div>
+
+  <script id="portfolio-config" type="application/json">{"lang":"en","locales":{"en":{"name":"YOUR NAME","role":"Photographer & Designer","galleryLayout":"justified","email":"hello@yourdomain.com","contactHero":"Let's work together.","contactSub":"Available for select commissions, collaborations, and inquiries.","contactLinkedin":"https://linkedin.com","contactInstagram":"https://instagram.com","aboutHero":"Hi. Right now this page is talking to you. Soon it'll be talking about you.","aboutBio":"Here's the deal: this portfolio is a horizontal gallery with space for your story. Replace the placeholder copy, drop in your own work, and make it yours.","highlights":["Client or Studio Name | https://example.com","Editorial Feature | https://example.com","Exhibition or Award","Available for commissions"],"socialLinks":["Instagram | https://instagram.com","LinkedIn | https://linkedin.com","Resume | https://example.com"],"images":[{"id":"p1","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23DCDCDC%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E01%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 01","subtitle":"Editorial Architecture Series","summary":"A study of afternoon light across raw concrete forms. (2026)","date":"2026-12-01","layout":"stack","ratio":0.75,"archived":false,"blocks":[{"type":"heading","content":"Concept & Early Sketches"},{"type":"text","content":"This project started with observing afternoon light across raw concrete surfaces. You can add as many subtitles, paragraphs, images, and quotes as you like in Admin Studio."},{"type":"image","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22500%22%20viewBox%3D%220%200%20800%20500%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E5E5E5%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3EWIP%2001%3C%2Ftext%3E%3C%2Fsvg%3E","caption":"Early composition study and lighting test."}]},{"id":"p2","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D4D4D4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E02%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 02","subtitle":"","date":"2026-11-20","layout":"stack","ratio":0.75,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 02."}]},{"id":"p3","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23CCCCCC%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E03%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 03","subtitle":"","date":"2026-11-10","layout":"stack","ratio":0.75,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 03."}]},{"id":"p4","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D8D8D8%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E04%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 04","subtitle":"","date":"2026-10-28","layout":"stack","ratio":1.5,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 04."}]},{"id":"p5","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23CECECE%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E05%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 05","subtitle":"","date":"2026-10-15","layout":"stack","ratio":1.5,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 05."}]},{"id":"p6","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D4D4D4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E06%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 06","subtitle":"","date":"2026-10-01","layout":"stack","ratio":1.5,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 06."}]}]},"ko":{"name":"YOUR NAME","role":"포토그래퍼 & 디자이너","galleryLayout":"justified","email":"hello@yourdomain.com","contactHero":"함께 작업해요.","contactSub":"커미션, 협업 및 프로젝트 문의를 환영합니다.","contactLinkedin":"https://linkedin.com","contactInstagram":"https://instagram.com","aboutHero":"안녕하세요. 이곳은 당신의 이야기를 담는 공간입니다.","aboutBio":"Admin Studio에서 한국어 소개글과 작업물, 블로그 포스트를 자유롭게 작성해 보세요. 영어 버전과는 완전히 별도로 저장됩니다.","highlights":["주요 클라이언트 | https://example.com","전시 및 매체 소개 | https://example.com","수상 이력","프로젝트 문의 가능"],"socialLinks":["Instagram | https://instagram.com","LinkedIn | https://linkedin.com","Resume | https://example.com"],"images":[{"id":"p1","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23DCDCDC%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E01%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 01","subtitle":"Editorial Architecture Series","summary":"A study of afternoon light across raw concrete forms. (2026)","date":"2026-12-01","layout":"stack","ratio":0.75,"archived":false,"blocks":[{"type":"heading","content":"Concept & Early Sketches"},{"type":"text","content":"This project started with observing afternoon light across raw concrete surfaces. You can add as many subtitles, paragraphs, images, and quotes as you like in Admin Studio."},{"type":"image","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22500%22%20viewBox%3D%220%200%20800%20500%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E5E5E5%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3EWIP%2001%3C%2Ftext%3E%3C%2Fsvg%3E","caption":"Early composition study and lighting test."}]},{"id":"p2","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D4D4D4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E02%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 02","subtitle":"","date":"2026-11-20","layout":"stack","ratio":0.75,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 02."}]},{"id":"p3","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%20viewBox%3D%220%200%20600%20800%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23CCCCCC%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E03%20(3%3A4)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 03","subtitle":"","date":"2026-11-10","layout":"stack","ratio":0.75,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 03."}]},{"id":"p4","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D8D8D8%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E04%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 04","subtitle":"","date":"2026-10-28","layout":"stack","ratio":1.5,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 04."}]},{"id":"p5","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23CECECE%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E05%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 05","subtitle":"","date":"2026-10-15","layout":"stack","ratio":1.5,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 05."}]},{"id":"p6","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23D4D4D4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23737373%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2218%22%3E06%20(3%3A2)%3C%2Ftext%3E%3C%2Fsvg%3E","title":"Work 06","subtitle":"","date":"2026-10-01","layout":"stack","ratio":1.5,"archived":false,"blocks":[{"type":"text","content":"Process notes and creative direction for Work 06."}]}]}}}</script>
+
+  <script>
+    const I18N = {
+      en: {
+        navHome: "Home",
+        navAbout: "About",
+        navContact: "Contact",
+        backToGallery: "← Back to Gallery",
+        prev: "← Prev",
+        next: "Next →",
+        finalWork: "Final Work",
+        wipTitle: "Work in Progress & Notes",
+        wipSub: "Read the story, reflections, and creative process",
+        selectedHighlights: "Selected Highlights:",
+        copy: "Copy",
+        getInTouch: "Get in touch",
+        tabProjects: "Home / Blog",
+        tabAbout: "About",
+        tabContact: "Contact",
+        tabFooter: "Footer",
+        tabGeneral: "Colors & General",
+        undo: "Undo",
+        redo: "Redo",
+        applyChanges: "Apply Changes",
+        downloadHtml: "Download HTML File",
+        signOut: "Sign Out",
+        backToSite: "Back to Site",
+        newPost: "New Project / Blog Post",
+        cancelEdit: "Cancel Edit",
+        labelTitle: "Title",
+        labelSubtitle: "Subtitle (optional)",
+        labelDate: "Date",
+        labelPostLayout: "Post Layout",
+        labelFinalArt: "Final Artwork (Main Grid Cover)",
+        labelSummary: "Artwork Description (Shown below Final Work)",
+        blogSections: "Blog Sections & Process Blocks",
+        saveDraft: "Save Draft",
+        savePublish: "Save & Publish",
+        galleryLayoutLabel: "Home Gallery Layout",
+        managePosts: "Manage Posts (Public / Archive)"
+      },
+      ko: {
+        navHome: "Home",
+        navAbout: "About",
+        navContact: "Contact",
+        backToGallery: "← Back to Gallery",
+        prev: "← Prev",
+        next: "Next →",
+        finalWork: "Final Work",
+        wipTitle: "Work in Progress & Notes",
+        wipSub: "작업 스토리와 제작 과정을 확인해 보세요",
+        selectedHighlights: "Selected Highlights:",
+        copy: "Copy",
+        getInTouch: "Get in touch",
+        tabProjects: "홈 / 블로그",
+        tabAbout: "소개",
+        tabContact: "연락처",
+        tabFooter: "푸터",
+        tabGeneral: "배색 · 기본 설정",
+        undo: "되돌리기",
+        redo: "다시 실행",
+        applyChanges: "변경사항 적용",
+        downloadHtml: "HTML 파일 다운로드",
+        signOut: "로그아웃",
+        backToSite: "사이트로 돌아가기",
+        newPost: "새 프로젝트 / 블로그 글",
+        cancelEdit: "수정 취소",
+        labelTitle: "제목",
+        labelSubtitle: "부제목 (선택)",
+        labelDate: "날짜",
+        labelPostLayout: "포스트 레이아웃",
+        labelFinalArt: "최종 작업물 (메인 그리드 대표 이미지)",
+        labelSummary: "작품 설명 (Work in Progress 위에 바로 표시)",
+        blogSections: "블로그 섹션 및 작업 과정 블록",
+        saveDraft: "임시저장 (비공개)",
+        savePublish: "저장 및 공개",
+        galleryLayoutLabel: "메인 갤러리 레이아웃",
+        managePosts: "포스트 관리 (공개 / 아카이브)"
+      }
+    };
+
+    function makePlaceholder(label, w, h, bg) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#737373" font-family="Helvetica, Arial, sans-serif" font-size="18">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_IMAGES = [
+      {
+        id: "p1",
+        src: makePlaceholder("01 (3:4)", 600, 800, "#DCDCDC"),
+        title: "Work 01",
+        subtitle: "Editorial Architecture Series",
+        summary: "A study of afternoon light across raw concrete forms. (2026)",
+        date: "2026-12-01",
+        layout: "stack",
+        ratio: 0.75,
+        archived: false,
+        blocks: [
+          { type: "heading", content: "Concept & Early Sketches" },
+          { type: "text", content: "This project started with observing afternoon light across raw concrete surfaces. You can add as many subtitles, paragraphs, images, and quotes as you like in Admin Studio." },
+          { type: "image", src: makePlaceholder("WIP 01", 800, 500, "#E5E5E5"), caption: "Early composition study and lighting test." }
+        ]
+      },
+      { id: "p2", src: makePlaceholder("02 (3:4)", 600, 800, "#D4D4D4"), title: "Work 02", subtitle: "", date: "2026-11-20", layout: "stack", ratio: 0.75, archived: false, blocks: [{ type: "text", content: "Process notes and creative direction for Work 02." }] },
+      { id: "p3", src: makePlaceholder("03 (3:4)", 600, 800, "#CCCCCC"), title: "Work 03", subtitle: "", date: "2026-11-10", layout: "stack", ratio: 0.75, archived: false, blocks: [{ type: "text", content: "Process notes and creative direction for Work 03." }] },
+      { id: "p4", src: makePlaceholder("04 (3:2)", 900, 600, "#D8D8D8"), title: "Work 04", subtitle: "", date: "2026-10-28", layout: "stack", ratio: 1.5, archived: false, blocks: [{ type: "text", content: "Process notes and creative direction for Work 04." }] },
+      { id: "p5", src: makePlaceholder("05 (3:2)", 900, 600, "#CECECE"), title: "Work 05", subtitle: "", date: "2026-10-15", layout: "stack", ratio: 1.5, archived: false, blocks: [{ type: "text", content: "Process notes and creative direction for Work 05." }] },
+      { id: "p6", src: makePlaceholder("06 (3:2)", 900, 600, "#D4D4D4"), title: "Work 06", subtitle: "", date: "2026-10-01", layout: "stack", ratio: 1.5, archived: false, blocks: [{ type: "text", content: "Process notes and creative direction for Work 06." }] }
+    ];
+
+    function createDefaultLocale(lang) {
+      if (lang === "ko") {
+        return {
+          name: "YOUR NAME",
+          role: "포토그래퍼 & 디자이너",
+          galleryLayout: "justified",
+          email: "hello@yourdomain.com",
+          contactHero: "함께 작업해요.",
+          contactSub: "커미션, 협업 및 프로젝트 문의를 환영합니다.",
+          contactLinkedin: "https://linkedin.com",
+          contactInstagram: "https://instagram.com",
+          aboutHero: "안녕하세요. 이곳은 당신의 이야기를 담는 공간입니다.",
+          aboutBio: "Admin Studio에서 한국어 소개글과 작업물, 블로그 포스트를 자유롭게 작성해 보세요. 영어 버전과는 완전히 별도로 저장됩니다.",
+          highlights: ["주요 클라이언트 | https://example.com", "전시 및 매체 소개 | https://example.com", "수상 이력", "프로젝트 문의 가능"],
+          socialLinks: ["Instagram | https://instagram.com", "LinkedIn | https://linkedin.com", "Resume | https://example.com"],
+          images: DEFAULT_IMAGES.map((p) => ({ ...p, blocks: (p.blocks || []).map((b) => ({ ...b })) }))
+        };
+      }
+      return {
+        name: "YOUR NAME",
+        role: "Photographer & Designer",
+        galleryLayout: "justified",
+        email: "hello@yourdomain.com",
+        contactHero: "Let's work together.",
+        contactSub: "Available for select commissions, collaborations, and inquiries.",
+        contactLinkedin: "https://linkedin.com",
+        contactInstagram: "https://instagram.com",
+        aboutHero: "Hi. Right now this page is talking to you. Soon it'll be talking about you.",
+        aboutBio: "Here's the deal: this portfolio is a horizontal gallery with space for your story. Replace the placeholder copy, drop in your own work, and make it yours.",
+        highlights: ["Client or Studio Name | https://example.com", "Editorial Feature | https://example.com", "Exhibition or Award", "Available for commissions"],
+        socialLinks: ["Instagram | https://instagram.com", "LinkedIn | https://linkedin.com", "Resume | https://example.com"],
+        images: DEFAULT_IMAGES.map((p) => ({ ...p, blocks: (p.blocks || []).map((b) => ({ ...b })) }))
+      };
+    }
+
+    const state = {
+      view: "home",
+      lang: "en",
+      email: "hello@yourdomain.com",
+      galleryLayout: "justified",
+      locales: {
+        en: createDefaultLocale("en"),
+        ko: createDefaultLocale("ko")
+      },
+      images: DEFAULT_IMAGES.map((p) => ({ ...p })),
+      detailIndex: 0,
+      editingPostIndex: null,
+      draftFinalImage: null,
+      draftBlocks: [],
+      history: [],
+      historyIndex: -1,
+      isApplyingHistory: false
+    };
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    const homeView = document.getElementById("homeView");
+    const projectDetailView = document.getElementById("projectDetailView");
+    const aboutView = document.getElementById("aboutView");
+    const contactView = document.getElementById("contactView");
+    const toastPill = document.getElementById("toastPill");
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastPill.textContent = message;
+      toastPill.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastPill.classList.remove("show"), 2200);
+    }
+
+    // Language Toggle (KO / EN) with Separate Content Stores
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const adminLangEnBtn = document.getElementById("adminLangEnBtn");
+    const adminLangKoBtn = document.getElementById("adminLangKoBtn");
+
+    function syncAdminLangButtons() {
+      if (state.lang === "ko") {
+        adminLangKoBtn.className = "px-2 py-1 font-medium cursor-pointer border-0 bg-[#040404] text-white";
+        adminLangEnBtn.className = "px-2 py-1 font-medium cursor-pointer border-0 bg-transparent text-neutral-700";
+      } else {
+        adminLangEnBtn.className = "px-2 py-1 font-medium cursor-pointer border-0 bg-[#040404] text-white";
+        adminLangKoBtn.className = "px-2 py-1 font-medium cursor-pointer border-0 bg-transparent text-neutral-700";
+      }
+    }
+
+    function applyLanguage(lang, skipSaveCurrent) {
+      const targetLang = lang === "ko" ? "ko" : "en";
+      if (!skipSaveCurrent && state.locales[state.lang]) {
+        state.locales[state.lang] = buildLocaleFromForm();
+      }
+      state.lang = targetLang;
+      const dict = I18N[state.lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      langToggleBtn.textContent = state.lang === "ko" ? "EN" : "KO";
+      syncAdminLangButtons();
+
+      const loc = state.locales[state.lang] || createDefaultLocale(state.lang);
+      state.isApplyingHistory = true;
+      try {
+        applyLocaleToDOM(loc);
+        resetPostEditor();
+        renderAdminProjectList();
+        renderGallery();
+        if (state.view === "project") renderProjectDetail();
+      } finally {
+        state.isApplyingHistory = false;
+      }
+      try {
+        localStorage.setItem("portfolio_lang", state.lang);
+      } catch (e) {}
+    }
+
+    langToggleBtn.addEventListener("click", () => {
+      applyLanguage(state.lang === "en" ? "ko" : "en");
+    });
+    adminLangEnBtn.addEventListener("click", () => {
+      if (state.lang !== "en") {
+        applyLanguage("en");
+        persistConfig(buildCurrentConfig());
+        pushHistory();
+      }
+    });
+    adminLangKoBtn.addEventListener("click", () => {
+      if (state.lang !== "ko") {
+        applyLanguage("ko");
+        persistConfig(buildCurrentConfig());
+        pushHistory();
+      }
+    });
+
+    function copyEmail() {
+      const email = state.email;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast(state.lang === "ko" ? "이메일이 복사되었습니다" : "Email copied")).catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(state.lang === "ko" ? "이메일이 복사되었습니다" : "Email copied");
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function setView(viewName) {
+      state.view = viewName;
+      homeView.classList.add("hidden");
+      projectDetailView.classList.add("hidden");
+      aboutView.classList.add("hidden");
+      contactView.classList.add("hidden");
+
+      [homeView, projectDetailView, aboutView, contactView].forEach((el) => el.classList.remove("fashion-enter"));
+      if (viewName === "about") {
+        document.body.classList.add("view-about");
+        aboutView.classList.remove("hidden");
+        void aboutView.offsetWidth;
+        aboutView.classList.add("fashion-enter");
+      } else if (viewName === "contact") {
+        document.body.classList.add("view-about");
+        contactView.classList.remove("hidden");
+        void contactView.offsetWidth;
+        contactView.classList.add("fashion-enter");
+      } else if (viewName === "project") {
+        document.body.classList.add("view-about");
+        projectDetailView.classList.remove("hidden");
+        void projectDetailView.offsetWidth;
+        projectDetailView.classList.add("fashion-enter");
+      } else {
+        document.body.classList.remove("view-about");
+        homeView.classList.remove("hidden");
+        renderGallery();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getVisibleImages() {
+      return state.images.filter((img) => !img.archived);
+    }
+
+    function renderGallery() {
+      const visibleImages = getVisibleImages();
+      galleryGrid.innerHTML = "";
+
+      if (state.galleryLayout === "cols-2" || state.galleryLayout === "cols-3" || state.galleryLayout === "single") {
+        galleryGrid.className =
+          state.galleryLayout === "single"
+            ? "mx-auto max-w-3xl flex flex-col gap-8"
+            : state.galleryLayout === "cols-2"
+            ? "grid grid-cols-1 sm:grid-cols-2 gap-3"
+            : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3";
+
+        visibleImages.forEach((img, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gallery-item w-full " + (state.galleryLayout === "single" ? "" : "aspect-[4/3]");
+          btn.setAttribute("aria-label", `View ${img.title}`);
+          btn.style.animationDelay = `${Math.min(idx * 70, 500)}ms`;
+          const imageEl = document.createElement("img");
+          imageEl.src = img.src;
+          imageEl.alt = img.title;
+          btn.appendChild(imageEl);
+          const cap = document.createElement("div");
+          cap.className = "gallery-caption-overlay";
+          cap.innerHTML = `<div class="text-sm font-medium tracking-wide"></div><div class="text-[11px] opacity-75"></div>`;
+          cap.children[0].textContent = img.title || "";
+          cap.children[1].textContent = img.subtitle || img.date || "";
+          btn.appendChild(cap);
+          btn.addEventListener("click", () => openProjectDetail(idx));
+          galleryGrid.appendChild(btn);
+        });
+        return;
+      }
+
+      galleryGrid.className = "gallery-container";
+      const containerWidth = galleryGrid.clientWidth || 1185;
+      const gap = 7.11;
+      const isMobile = window.innerWidth < 640;
+      const targetHeight = isMobile ? 280 : 440;
+
+      let currentRow = [];
+      let currentAspectSum = 0;
+      const rows = [];
+
+      visibleImages.forEach((img, idx) => {
+        const item = { ...img, index: idx };
+        currentRow.push(item);
+        currentAspectSum += item.ratio;
+        const rowWidthAtTarget = currentAspectSum * targetHeight + (currentRow.length - 1) * gap;
+        const maxPerRow = window.innerWidth < 420 ? 1 : (isMobile ? 2 : 3);
+        if (rowWidthAtTarget >= containerWidth * 0.92 || currentRow.length >= maxPerRow) {
+          rows.push({ items: currentRow, aspectSum: currentAspectSum, isLast: false });
+          currentRow = [];
+          currentAspectSum = 0;
+        }
+      });
+      if (currentRow.length > 0) {
+        rows.push({ items: currentRow, aspectSum: currentAspectSum, isLast: true });
+      }
+
+      rows.forEach((row) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "gallery-row";
+        const totalGap = (row.items.length - 1) * gap;
+        const availableWidth = containerWidth - totalGap;
+        let rowHeight = availableWidth / row.aspectSum;
+        if (row.isLast && rowHeight > targetHeight * 1.15) rowHeight = targetHeight;
+
+        row.items.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gallery-item";
+          btn.style.width = `${item.ratio * rowHeight}px`;
+          btn.style.height = `${rowHeight}px`;
+          btn.setAttribute("aria-label", `View ${item.title}`);
+          btn.style.animationDelay = `${Math.min(item.index * 70, 500)}ms`;
+          const imageEl = document.createElement("img");
+          imageEl.src = item.src;
+          imageEl.alt = item.title;
+          btn.appendChild(imageEl);
+          const cap = document.createElement("div");
+          cap.className = "gallery-caption-overlay";
+          cap.innerHTML = `<div class="text-sm font-medium tracking-wide"></div><div class="text-[11px] opacity-75"></div>`;
+          cap.children[0].textContent = item.title || "";
+          cap.children[1].textContent = item.subtitle || item.date || "";
+          btn.appendChild(cap);
+          btn.addEventListener("click", () => openProjectDetail(item.index));
+          rowEl.appendChild(btn);
+        });
+        galleryGrid.appendChild(rowEl);
+      });
+    }
+
+    // Project / Blog Detail Page
+    const wipContentPanel = document.getElementById("wipContentPanel");
+    const toggleWipArrow = document.getElementById("toggleWipArrow");
+    const toggleWipBtn = document.getElementById("toggleWipBtn");
+
+    function getNormalizedBlocks(item) {
+      if (Array.isArray(item.blocks) && item.blocks.length > 0) return item.blocks;
+      const fallback = [];
+      if (item.description) fallback.push({ type: "text", content: item.description });
+      (item.wipImages || []).forEach((w) => fallback.push({ type: "image", src: w.src, caption: w.caption || "" }));
+      return fallback;
+    }
+
+    function openProjectDetail(index) {
+      state.detailIndex = index;
+      renderProjectDetail();
+      setView("project");
+    }
+
+    function renderProjectDetail() {
+      const visible = getVisibleImages();
+      const item = visible[state.detailIndex];
+      if (!item) {
+        setView("home");
+        return;
+      }
+      document.getElementById("detailTitle").textContent = item.title || "Untitled";
+      document.getElementById("detailSubtitle").textContent = item.subtitle || "";
+      document.getElementById("detailDate").textContent = item.date || "";
+      const imgEl = document.getElementById("detailFinalImg");
+      imgEl.src = item.src;
+      imgEl.alt = item.title || "Final Work";
+      const summaryEl = document.getElementById("detailSummary");
+      summaryEl.textContent = item.summary || "";
+      summaryEl.classList.toggle("hidden", !item.summary);
+
+      const layout = item.layout || "stack";
+      const layoutContainer = document.getElementById("detailLayoutContainer");
+      const finalCol = document.getElementById("detailFinalCol");
+      const storyCol = document.getElementById("detailStoryCol");
+
+      if (layout === "split") {
+        layoutContainer.className = "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start";
+        finalCol.className = "lg:col-span-6 flex flex-col gap-3";
+        storyCol.className = "lg:col-span-6";
+        toggleWipBtn.classList.add("hidden");
+        wipContentPanel.classList.remove("hidden");
+        wipContentPanel.classList.remove("mt-8");
+      } else if (layout === "open") {
+        layoutContainer.className = "flex flex-col gap-8";
+        finalCol.className = "flex flex-col gap-3";
+        storyCol.className = "border-t border-current/20 pt-6";
+        toggleWipBtn.classList.add("hidden");
+        wipContentPanel.classList.remove("hidden");
+        wipContentPanel.classList.add("mt-2");
+      } else {
+        layoutContainer.className = "flex flex-col gap-8";
+        finalCol.className = "flex flex-col gap-3";
+        storyCol.className = "border-t border-current/20 pt-6";
+        toggleWipBtn.classList.remove("hidden");
+        wipContentPanel.classList.add("hidden");
+        wipContentPanel.classList.add("mt-8");
+        toggleWipArrow.textContent = "+";
+      }
+
+      const blocksEl = document.getElementById("detailBlocksContainer");
+      blocksEl.innerHTML = "";
+      const blocks = getNormalizedBlocks(item);
+
+      if (blocks.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "text-sm opacity-60";
+        empty.textContent = state.lang === "ko" ? "작성된 내용이 없습니다." : "No notes added yet.";
+        blocksEl.appendChild(empty);
+        return;
+      }
+
+      function sanitizeRichHtml(rawHtml) {
+        const doc = new DOMParser().parseFromString(rawHtml || "", "text/html");
+        doc.querySelectorAll("script,style,iframe,object,embed").forEach((el) => el.remove());
+        doc.querySelectorAll("*").forEach((el) => {
+          Array.from(el.attributes).forEach((attr) => {
+            if (attr.name.toLowerCase().startsWith("on")) el.removeAttribute(attr.name);
+          });
+        });
+        return doc.body.innerHTML;
+      }
+
+      blocks.forEach((b) => {
+        if (b.type === "heading") {
+          const h = document.createElement("h2");
+          h.className = "text-xl md:text-2xl font-bold tracking-tight mt-2 mb-0";
+          if (b.html !== undefined) h.innerHTML = sanitizeRichHtml(b.html);
+          else h.textContent = b.content || "";
+          blocksEl.appendChild(h);
+        } else if (b.type === "text") {
+          const div = document.createElement("div");
+          div.className = "text-base md:text-lg leading-relaxed whitespace-pre-wrap m-0";
+          if (b.html !== undefined) div.innerHTML = sanitizeRichHtml(b.html);
+          else div.textContent = b.content || "";
+          blocksEl.appendChild(div);
+        } else if (b.type === "quote") {
+          const q = document.createElement("blockquote");
+          q.className = "border-l-2 border-current pl-4 italic text-lg opacity-85 m-0";
+          if (b.html !== undefined) q.innerHTML = sanitizeRichHtml(b.html);
+          else q.textContent = b.content || "";
+          blocksEl.appendChild(q);
+        } else if (b.type === "divider") {
+          const hr = document.createElement("div");
+          hr.className = "border-t border-current/20 my-2";
+          blocksEl.appendChild(hr);
+        } else if (b.type === "image" && b.src) {
+          const fig = document.createElement("figure");
+          fig.className = "flex flex-col gap-2 m-0";
+          const wImg = document.createElement("img");
+          wImg.src = b.src;
+          wImg.alt = b.caption || "Process image";
+          wImg.className = "w-full max-h-[75vh] object-contain bg-black/5";
+          fig.appendChild(wImg);
+          if (b.caption) {
+            const cap = document.createElement("figcaption");
+            cap.className = "text-sm opacity-75";
+            cap.textContent = b.caption;
+            fig.appendChild(cap);
+          }
+          blocksEl.appendChild(fig);
+        }
+      });
+    }
+
+    toggleWipBtn.addEventListener("click", () => {
+      const isHidden = wipContentPanel.classList.toggle("hidden");
+      toggleWipArrow.textContent = isHidden ? "+" : "−";
+    });
+
+    document.getElementById("detailBackBtn").addEventListener("click", () => setView("home"));
+    document.getElementById("detailPrevBtn").addEventListener("click", () => {
+      const len = getVisibleImages().length || 1;
+      state.detailIndex = (state.detailIndex - 1 + len) % len;
+      renderProjectDetail();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("detailNextBtn").addEventListener("click", () => {
+      const len = getVisibleImages().length || 1;
+      state.detailIndex = (state.detailIndex + 1) % len;
+      renderProjectDetail();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Navigation
+    document.getElementById("brandBtn").addEventListener("click", () => setView("home"));
+    document.getElementById("navHome").addEventListener("click", () => setView("home"));
+    document.getElementById("navAbout").addEventListener("click", () => setView("about"));
+    document.getElementById("navContact").addEventListener("click", () => setView("contact"));
+    document.getElementById("footerContactBtn").addEventListener("click", () => setView("contact"));
+    document.getElementById("contactCopyEmailBtn").addEventListener("click", copyEmail);
+
+    // Dark Mode
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(isDark) {
+      const root = document.documentElement;
+      if (isDark) {
+        document.body.classList.add("dark-mode");
+        root.style.removeProperty("--bg-home");
+        root.style.removeProperty("--bg-about");
+        root.style.removeProperty("--text-primary");
+        root.style.removeProperty("--text-about");
+        root.style.removeProperty("--accent");
+        themeToggleBtn.textContent = "Light";
+      } else {
+        document.body.classList.remove("dark-mode");
+        themeToggleBtn.textContent = "Dark";
+        applyWadaTheme(activeWadaId);
+      }
+      try {
+        localStorage.setItem("portfolio_theme", isDark ? "dark" : "light");
+      } catch (e) {}
+    }
+
+    try {
+      if (localStorage.getItem("portfolio_theme") === "dark") applyTheme(true);
+    } catch (e) {}
+
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(!document.body.classList.contains("dark-mode"));
+    });
+
+    const WADA_PALETTES = [
+      { id: "152", name: "No. 152 · Etruscan Red & Glaucous", bg: "#DCEBE7", aboutBg: "#EBF4F1", ink: "#2B1B18", accent: "#C55347", soft: "#A6E6DB", chips: ["#DCEBE7", "#C55347", "#A6E6DB", "#681916"] },
+      { id: "47", name: "No. 47 · Etruscan Red & Lavender", bg: "#E9DCE2", aboutBg: "#F3EBF0", ink: "#231F24", accent: "#C55347", soft: "#C0A9B3", chips: ["#E9DCE2", "#C0A9B3", "#C55347", "#231F24"] },
+      { id: "60", name: "No. 60 · Pale Lemon & Tyrian Blue", bg: "#F7EFBE", aboutBg: "#FAF5D7", ink: "#0D2B52", accent: "#C27544", soft: "#FFF59E", chips: ["#FFF59E", "#F7EFBE", "#0D2B52", "#C27544"] },
+      { id: "137", name: "No. 137 · Pistachio & Etruscan", bg: "#DDE6D5", aboutBg: "#EAF0E4", ink: "#1E2C21", accent: "#C9303E", soft: "#FFBF6E", chips: ["#FFBF6E", "#56AA69", "#C9303E", "#1E2C21"] },
+      { id: "8", name: "No. 8 · Cinnamon & Grayish Lavender", bg: "#DDD9EC", aboutBg: "#ECEAF5", ink: "#2B221E", accent: "#C27544", soft: "#B5B1D8", chips: ["#B5B1D8", "#C27544", "#DDD9EC", "#2B221E"] },
+      { id: "15", name: "No. 15 · Benzol Green & Lavender", bg: "#CEE5DF", aboutBg: "#E2F0EC", ink: "#142927", accent: "#00978D", soft: "#B5B1D8", chips: ["#B5B1D8", "#00978D", "#CEE5DF", "#142927"] },
+      { id: "17", name: "No. 17 · Eugenia Red & Sea Green", bg: "#D7EFE0", aboutBg: "#E8F6ED", ink: "#2A1619", accent: "#DA525D", soft: "#B3E8C2", chips: ["#B3E8C2", "#DA525D", "#D7EFE0", "#2A1619"] },
+      { id: "53", name: "No. 53 · Yellow Orange & Madder", bg: "#F5DFC6", aboutBg: "#FAECDC", ink: "#3A1C32", accent: "#E67300", soft: "#EBD999", chips: ["#FF8C00", "#3A1C32", "#F5DFC6", "#EBD999"] },
+      { id: "65", name: "No. 65 · Sulphine & Calamine Blue", bg: "#C8EFE0", aboutBg: "#DFF7ED", ink: "#1D2B24", accent: "#9C8A00", soft: "#80FFCC", chips: ["#80FFCC", "#BAA600", "#C8EFE0", "#1D2B24"] },
+      { id: "72", name: "No. 72 · Sulpher & Pale King's Blue", bg: "#D9F0EC", aboutBg: "#EBF7F5", ink: "#1C292E", accent: "#7E831D", soft: "#F5F5B8", chips: ["#F5F5B8", "#ABF5ED", "#888D2A", "#1C292E"] },
+      { id: "89", name: "No. 89 · Yellow Orange & Violet Blue", bg: "#D8E0F2", aboutBg: "#E9EDF8", ink: "#202D85", accent: "#E67A00", soft: "#96BFE6", chips: ["#FF8C00", "#202D85", "#D8E0F2", "#96BFE6"] },
+      { id: "99", name: "No. 99 · Pale Lemon & Cerulian", bg: "#F3F2C8", aboutBg: "#F9F8DF", ink: "#103236", accent: "#1D9B8E", soft: "#FFF59E", chips: ["#FFF59E", "#29BDAD", "#F3F2C8", "#103236"] },
+      { id: "106", name: "No. 106 · Antwerp Blue & Violet Black", bg: "#CFE1E6", aboutBg: "#E4EFF2", ink: "#06004F", accent: "#007B91", soft: "#96BFE6", chips: ["#008AA1", "#06004F", "#CFE1E6", "#96BFE6"] },
+      { id: "107", name: "No. 107 · Apricot & Grayish Olive", bg: "#E7E2CE", aboutBg: "#F2EFE3", ink: "#333820", accent: "#C49E12", soft: "#FFE600", chips: ["#FFE600", "#76844E", "#E7E2CE", "#333820"] },
+      { id: "114", name: "No. 114 · Orange Yellow & Antwerp", bg: "#F4E2C6", aboutBg: "#FAF0DF", ink: "#08303B", accent: "#007B91", soft: "#FFAB00", chips: ["#FFAB00", "#008AA1", "#F4E2C6", "#08303B"] },
+      { id: "122", name: "No. 122 · Carmine, Cream & Benzol", bg: "#F3DCE0", aboutBg: "#F9ECEF", ink: "#291015", accent: "#D60036", soft: "#FFB852", chips: ["#D60036", "#FFB852", "#00D973", "#291015"] },
+      { id: "126", name: "No. 126 · Ivory Buff & Lyons Blue", bg: "#ECE0BD", aboutBg: "#F5EEDB", ink: "#0024CC", accent: "#C49E12", soft: "#EBD999", chips: ["#EBD999", "#E0B81F", "#0024CC", "#ECE0BD"] },
+      { id: "128", name: "No. 128 · Corinthian Pink & Mauve", bg: "#F4D9E8", aboutBg: "#FAECF4", ink: "#3A2233", accent: "#C93B87", soft: "#FFA6D9", chips: ["#FFA6D9", "#6BFFB3", "#D94D99", "#3A2233"] },
+      { id: "129", name: "No. 129 · Apricot, Khaki & Salvia", bg: "#DAE5F0", aboutBg: "#EBF1F7", ink: "#2D2A1E", accent: "#B68400", soft: "#96BFE6", chips: ["#FFE600", "#B68400", "#96BFE6", "#2D2A1E"] },
+      { id: "139", name: "No. 139 · Salvia, Indigo & Gray", bg: "#D4DCE6", aboutBg: "#E6EBF1", ink: "#000831", accent: "#3B78D8", soft: "#96BFE6", chips: ["#96BFE6", "#000831", "#A1A39A", "#D4DCE6"] },
+      { id: "143", name: "No. 143 · Blue, Lilac & Warm Gray", bg: "#DFDAD4", aboutBg: "#EEEBE7", ink: "#1B2436", accent: "#0D75FF", soft: "#C0A9B3", chips: ["#0D75FF", "#C0A9B3", "#A1A39A", "#1B2436"] },
+      { id: "151", name: "No. 151 · Sulpher, Orange & Blue", bg: "#F2F0C2", aboutBg: "#F8F7DF", ink: "#003E83", accent: "#E67300", soft: "#F5F5B8", chips: ["#F5F5B8", "#FF8C00", "#003E83", "#F2F0C2"] },
+      { id: "159", name: "No. 159 · Khaki, Calamine & Lavender", bg: "#DFDAEB", aboutBg: "#EFEDF5", ink: "#2E2818", accent: "#9E7200", soft: "#80FFCC", chips: ["#B68400", "#80FFCC", "#B5B1D8", "#2E2818"] },
+      { id: "161", name: "No. 161 · Brown, Cinnamon & Helvetia", bg: "#EBD6C6", aboutBg: "#F5EAE1", ink: "#3B1C10", accent: "#0057BA", soft: "#F2AD78", chips: ["#6C2B11", "#F2AD78", "#0057BA", "#EBD6C6"] }
+    ];
+
+    let activeWadaId = "152";
+
+    function updateWadaPreview(pal) {
+      const card = document.getElementById("wadaPreviewCard");
+      const title = document.getElementById("wadaPreviewTitle");
+      const sub = document.getElementById("wadaPreviewSub");
+      const acc = document.getElementById("wadaPreviewAccent");
+      const chips = document.getElementById("wadaPreviewChips");
+      if (!card || !pal) return;
+      card.style.backgroundColor = pal.bg;
+      card.style.color = pal.ink;
+      title.textContent = pal.name;
+      acc.style.backgroundColor = pal.accent;
+      chips.innerHTML = "";
+      pal.chips.forEach((hex) => {
+        const sw = document.createElement("span");
+        sw.className = "inline-flex items-center gap-1 text-[10px] font-mono";
+        sw.innerHTML = `<span class="inline-block w-4 h-4 border border-black/15" style="background:${hex}"></span>${hex}`;
+        chips.appendChild(sw);
+      });
+    }
+
+    function renderWadaPaletteGrid(filterText) {
+      const grid = document.getElementById("wadaPaletteGrid");
+      if (!grid) return;
+      const q = (filterText || "").toLowerCase().trim();
+      grid.innerHTML = "";
+      WADA_PALETTES.filter((p) => !q || p.name.toLowerCase().includes(q) || p.id.includes(q)).forEach((pal) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = pal.id === activeWadaId;
+        btn.className = "flex flex-col gap-1.5 border p-2.5 text-left cursor-pointer transition-all " + (isSelected ? "border-[#040404] ring-1 ring-[#040404] bg-neutral-50" : "border-neutral-200 bg-white hover:border-neutral-400");
+        const bar = document.createElement("div");
+        bar.className = "flex h-8 w-full overflow-hidden border border-black/10";
+        pal.chips.forEach((hex) => {
+          const seg = document.createElement("span");
+          seg.className = "flex-1 h-full";
+          seg.style.backgroundColor = hex;
+          bar.appendChild(seg);
+        });
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 w-full";
+        const lbl = document.createElement("div");
+        lbl.className = "text-xs font-medium truncate";
+        lbl.textContent = pal.name;
+        row.appendChild(lbl);
+        if (isSelected) {
+          const badge = document.createElement("span");
+          badge.className = "text-[10px] px-1.5 py-0.5 bg-[#040404] text-white shrink-0";
+          badge.textContent = "Selected";
+          row.appendChild(badge);
+        }
+        btn.appendChild(bar);
+        btn.appendChild(row);
+        btn.addEventListener("click", () => {
+          applyWadaTheme(pal.id, true);
+          triggerAutoSave();
+          showToast(pal.name);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function applyWadaTheme(themeId, forceLight) {
+      const pal = WADA_PALETTES.find((p) => p.id === themeId) || WADA_PALETTES[0];
+      activeWadaId = pal.id;
+      if (forceLight && document.body.classList.contains("dark-mode")) {
+        document.body.classList.remove("dark-mode");
+        themeToggleBtn.textContent = "Dark";
+        try { localStorage.setItem("portfolio_theme", "light"); } catch (e) {}
+      }
+      const root = document.documentElement;
+      if (!document.body.classList.contains("dark-mode")) {
+        root.style.setProperty("--bg-home", pal.bg);
+        root.style.setProperty("--bg-about", pal.aboutBg);
+        root.style.setProperty("--text-primary", pal.ink);
+        root.style.setProperty("--text-about", pal.ink);
+        root.style.setProperty("--accent", pal.accent);
+        root.style.setProperty("--accent-soft", pal.soft || pal.chips[1] || pal.bg);
+      }
+      updateWadaPreview(pal);
+      renderWadaPaletteGrid(document.getElementById("wadaSearchInput") ? document.getElementById("wadaSearchInput").value : "");
+      try {
+        localStorage.setItem("portfolio_wada_theme", pal.id);
+      } catch (e) {}
+    }
+
+    document.getElementById("heroImageFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        document.getElementById("inputHeroImage").value = dataUrl;
+        document.getElementById("heroMainImg").src = dataUrl;
+        triggerAutoSave();
+      };
+      reader.readAsDataURL(file);
+    });
+    ["inputHeroImage", "inputHeroRoles", "inputShowHero"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(id === "inputShowHero" ? "change" : "input", () => triggerAutoSave());
+    });
+
+    document.getElementById("wadaSearchInput").addEventListener("input", (e) => {
+      renderWadaPaletteGrid(e.target.value);
+    });
+
+    // Admin Tabs
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".admin-tab-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.remove("hidden");
+        if (btn.dataset.tab === "tabGeneral") {
+          const pal = WADA_PALETTES.find((p) => p.id === activeWadaId) || WADA_PALETTES[0];
+          updateWadaPreview(pal);
+          renderWadaPaletteGrid(document.getElementById("wadaSearchInput") ? document.getElementById("wadaSearchInput").value : "");
+        }
+      });
+    });
+
+    // Admin Auth
+    const DEFAULT_ADMIN_USER = "admin";
+    const DEFAULT_ADMIN_PASS = "portfolio123";
+    let isAdminAuthenticated = false;
+
+    function getStoredPassword() {
+      try {
+        return localStorage.getItem("portfolio_admin_pw") || DEFAULT_ADMIN_PASS;
+      } catch (e) {
+        return DEFAULT_ADMIN_PASS;
+      }
+    }
+
+    function setStoredPassword(pw) {
+      try {
+        localStorage.setItem("portfolio_admin_pw", pw);
+      } catch (e) {}
+    }
+
+    const adminLoginModal = document.getElementById("adminLoginModal");
+    const loginError = document.getElementById("loginError");
+    const customizeBackdrop = document.getElementById("customizeBackdrop");
+
+    function openAdminLogin() {
+      loginError.textContent = "";
+      document.getElementById("loginPassword").value = "";
+      adminLoginModal.classList.remove("hidden");
+      adminLoginModal.classList.add("flex");
+    }
+
+    function closeAdminLogin() {
+      adminLoginModal.classList.add("hidden");
+      adminLoginModal.classList.remove("flex");
+    }
+
+    document.getElementById("openCustomizeBtn").addEventListener("click", () => {
+      if (isAdminAuthenticated) {
+        customizeBackdrop.classList.remove("hidden");
+      } else {
+        openAdminLogin();
+      }
+    });
+
+    document.getElementById("closeCustomizeBtn").addEventListener("click", () => {
+      customizeBackdrop.classList.add("hidden");
+    });
+    document.getElementById("closeLoginModalBtn").addEventListener("click", closeAdminLogin);
+    adminLoginModal.addEventListener("click", (e) => {
+      if (e.target === adminLoginModal) closeAdminLogin();
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("loginUsername").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      if (user === DEFAULT_ADMIN_USER && pass === getStoredPassword()) {
+        isAdminAuthenticated = true;
+        closeAdminLogin();
+        customizeBackdrop.classList.remove("hidden");
+        pushHistory();
+        showToast("Signed in as admin");
+      } else {
+        loginError.textContent = "Invalid username or password.";
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      isAdminAuthenticated = false;
+      customizeBackdrop.classList.add("hidden");
+      showToast("Signed out");
+    });
+
+    document.getElementById("changePwBtn").addEventListener("click", () => {
+      const cur = document.getElementById("inputCurrentPw").value;
+      const next = document.getElementById("inputNewPw").value;
+      const conf = document.getElementById("inputConfirmPw").value;
+      const msg = document.getElementById("pwMessage");
+
+      if (cur !== getStoredPassword()) {
+        msg.textContent = "Current password is incorrect.";
+        msg.className = "text-xs text-red-600 min-h-[16px]";
+        return;
+      }
+      if (next.length < 4) {
+        msg.textContent = "New password must be at least 4 characters.";
+        msg.className = "text-xs text-red-600 min-h-[16px]";
+        return;
+      }
+      if (next !== conf) {
+        msg.textContent = "New passwords do not match.";
+        msg.className = "text-xs text-red-600 min-h-[16px]";
+        return;
+      }
+      setStoredPassword(next);
+      document.getElementById("inputCurrentPw").value = "";
+      document.getElementById("inputNewPw").value = "";
+      document.getElementById("inputConfirmPw").value = "";
+      msg.textContent = "Password updated for this browser.";
+      msg.className = "text-xs text-emerald-700 min-h-[16px]";
+      showToast("Password updated");
+    });
+
+    // Config & Persistence
+    function parseLabelUrl(line) {
+      const idx = line.indexOf("|");
+      if (idx === -1) return { label: line.trim(), url: "" };
+      const label = line.slice(0, idx).trim();
+      let url = line.slice(idx + 1).trim();
+      if (url && !/^https?:\/\//i.test(url) && !url.startsWith("mailto:")) {
+        url = "https://" + url;
+      }
+      return { label, url };
+    }
+
+    function getEmbeddedConfig() {
+      try {
+        return JSON.parse(document.getElementById("portfolio-config").textContent);
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function buildLocaleFromForm() {
+      return {
+        name: document.getElementById("inputName").value.trim() || "YOUR NAME",
+        role: document.getElementById("inputRole").value.trim(),
+        showHero: document.getElementById("inputShowHero") ? document.getElementById("inputShowHero").checked : true,
+        heroImage: document.getElementById("inputHeroImage") ? document.getElementById("inputHeroImage").value.trim() : "",
+        heroRoles: document.getElementById("inputHeroRoles") ? document.getElementById("inputHeroRoles").value : "Photographer\nContent Creator\nArt Director",
+        galleryLayout: document.getElementById("inputGalleryLayout").value || "justified",
+        wadaTheme: activeWadaId || "152",
+        email: document.getElementById("inputEmail").value.trim() || "hello@yourdomain.com",
+        contactHero: document.getElementById("inputContactHero").value.trim(),
+        contactSub: document.getElementById("inputContactSub").value.trim(),
+        contactLinkedin: document.getElementById("inputContactLinkedin").value.trim(),
+        contactInstagram: document.getElementById("inputContactInstagram").value.trim(),
+        aboutHero: document.getElementById("inputAboutHero").value.trim(),
+        aboutBio: document.getElementById("inputAboutBio").value.trim(),
+        highlights: document.getElementById("inputHighlights").value.split("\n").map((s) => s.trim()).filter(Boolean),
+        socialLinks: document.getElementById("inputSocialLinks").value.split("\n").map((s) => s.trim()).filter(Boolean),
+        images: state.images.map((p) => ({ ...p }))
+      };
+    }
+
+    function buildCurrentConfig() {
+      state.locales[state.lang] = buildLocaleFromForm();
+      return {
+        lang: state.lang,
+        locales: state.locales
+      };
+    }
+
+    function applyLocaleToDOM(cfg) {
+      if (!cfg) return;
+      if (cfg.name !== undefined) {
+        const finalName = cfg.name || "YOUR NAME";
+        document.getElementById("brandBtn").textContent = finalName;
+        document.getElementById("inputName").value = finalName;
+        const wm = document.getElementById("heroWatermarkName");
+        if (wm) wm.textContent = finalName;
+      }
+      const heroSec = document.getElementById("gildenHero");
+      if (heroSec) {
+        const showH = cfg.showHero !== false;
+        heroSec.classList.toggle("hidden", !showH);
+        if (document.getElementById("inputShowHero")) document.getElementById("inputShowHero").checked = showH;
+      }
+      const heroImgEl = document.getElementById("heroMainImg");
+      const heroInputEl = document.getElementById("inputHeroImage");
+      if (heroImgEl) {
+        const hSrc = cfg.heroImage || "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22900%22%20viewBox%3D%220%200%201200%20900%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%232B2B2B%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2248%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23EAEAEA%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%3EMAIN%20HERO%20PHOTO%20(4%3A3)%3C%2Ftext%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2255%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23999999%22%20font-family%3D%22Helvetica%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2215%22%3EUpload%20in%20Admin%20%E2%86%92%20Colors%20%26amp%3B%20General%3C%2Ftext%3E%3C%2Fsvg%3E";
+        heroImgEl.src = hSrc;
+        if (heroInputEl) heroInputEl.value = cfg.heroImage || "";
+      }
+      const rolesEl = document.getElementById("heroRoleLines");
+      const rolesInputEl = document.getElementById("inputHeroRoles");
+      const rawRoles = cfg.heroRoles !== undefined ? cfg.heroRoles : "Photographer\nContent Creator\nArt Director";
+      if (rolesInputEl) rolesInputEl.value = rawRoles;
+      if (rolesEl) {
+        rolesEl.innerHTML = "";
+        rawRoles.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).forEach((line) => {
+          const div = document.createElement("div");
+          div.textContent = line;
+          rolesEl.appendChild(div);
+        });
+      }
+      if (cfg.role !== undefined) {
+        document.getElementById("roleDisplay").textContent = cfg.role;
+        document.getElementById("inputRole").value = cfg.role;
+      }
+      if (cfg.galleryLayout) {
+        state.galleryLayout = cfg.galleryLayout;
+        document.getElementById("inputGalleryLayout").value = cfg.galleryLayout;
+      }
+      if (cfg.wadaTheme) {
+        applyWadaTheme(cfg.wadaTheme);
+      }
+      const currentName = document.getElementById("brandBtn").textContent;
+      const currentRole = document.getElementById("roleDisplay").textContent;
+      document.title = currentRole ? `${currentName} — ${currentRole}` : currentName;
+
+      if (cfg.email) {
+        state.email = cfg.email;
+        document.getElementById("inputEmail").value = cfg.email;
+        document.getElementById("contactEmailText").textContent = cfg.email;
+        document.getElementById("contactEmailLink").href = "mailto:" + cfg.email;
+      }
+      if (cfg.contactHero !== undefined) {
+        document.getElementById("contactHeroDisplay").textContent = cfg.contactHero;
+        document.getElementById("inputContactHero").value = cfg.contactHero;
+      }
+      if (cfg.contactSub !== undefined) {
+        document.getElementById("contactSubDisplay").textContent = cfg.contactSub;
+        document.getElementById("inputContactSub").value = cfg.contactSub;
+      }
+      if (cfg.contactLinkedin !== undefined) {
+        const liLink = document.getElementById("contactLinkedinLink");
+        const val = cfg.contactLinkedin.trim();
+        liLink.href = val ? (/^https?:\/\//i.test(val) ? val : "https://" + val) : "#";
+        liLink.classList.toggle("hidden", !val);
+        document.getElementById("inputContactLinkedin").value = val;
+      }
+      if (cfg.contactInstagram !== undefined) {
+        const igLink = document.getElementById("contactInstagramLink");
+        const val = cfg.contactInstagram.trim();
+        igLink.href = val ? (/^https?:\/\//i.test(val) ? val : "https://" + val) : "#";
+        igLink.classList.toggle("hidden", !val);
+        document.getElementById("inputContactInstagram").value = val;
+      }
+      if (cfg.aboutHero !== undefined) {
+        document.getElementById("aboutHeroDisplay").textContent = cfg.aboutHero;
+        document.getElementById("inputAboutHero").value = cfg.aboutHero;
+      }
+      if (cfg.aboutBio !== undefined) {
+        document.getElementById("aboutBioDisplay").textContent = cfg.aboutBio;
+        document.getElementById("inputAboutBio").value = cfg.aboutBio;
+      }
+      if (Array.isArray(cfg.highlights)) {
+        const listEl = document.getElementById("aboutListDisplay");
+        listEl.innerHTML = "";
+        cfg.highlights.forEach((raw) => {
+          const { label, url } = parseLabelUrl(raw);
+          const li = document.createElement("li");
+          if (url) {
+            const a = document.createElement("a");
+            a.href = url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "footer-link no-underline text-inherit";
+            a.textContent = label || url;
+            li.appendChild(a);
+          } else {
+            li.textContent = label;
+          }
+          listEl.appendChild(li);
+        });
+        document.getElementById("inputHighlights").value = cfg.highlights.join("\n");
+      }
+      if (Array.isArray(cfg.socialLinks)) {
+        const socialEl = document.getElementById("footerSocialLinks");
+        socialEl.innerHTML = "";
+        cfg.socialLinks.forEach((raw) => {
+          const { label, url } = parseLabelUrl(raw);
+          if (!label && !url) return;
+          if (url) {
+            const a = document.createElement("a");
+            a.href = url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "footer-link no-underline text-inherit";
+            a.textContent = label || url;
+            socialEl.appendChild(a);
+          } else {
+            const span = document.createElement("span");
+            span.textContent = label;
+            socialEl.appendChild(span);
+          }
+        });
+        document.getElementById("inputSocialLinks").value = cfg.socialLinks.join("\n");
+      }
+      if (Array.isArray(cfg.images)) {
+        state.images = cfg.images.map((p) => ({ ...p }));
+      }
+    }
+
+    function applyConfigToDOM(cfg) {
+      if (!cfg) return;
+      if (cfg.locales) {
+        state.locales = {
+          en: cfg.locales.en || createDefaultLocale("en"),
+          ko: cfg.locales.ko || createDefaultLocale("ko")
+        };
+      } else if (cfg.name || cfg.images) {
+        // Migrate legacy single-language saved config to EN
+        state.locales.en = { ...createDefaultLocale("en"), ...cfg, images: cfg.images || createDefaultLocale("en").images };
+      }
+      const targetLang = cfg.lang || state.lang || "en";
+      applyLanguage(targetLang, true);
+    }
+
+    function persistConfig(cfg) {
+      document.getElementById("portfolio-config").textContent = JSON.stringify(cfg);
+      try {
+        localStorage.setItem("portfolio_saved_config", JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    // Undo / Redo (Word-like) + Auto-save
+    const undoBtn = document.getElementById("undoBtn");
+    const redoBtn = document.getElementById("redoBtn");
+    const autoSaveStatus = document.getElementById("autoSaveStatus");
+
+    function captureSnapshot() {
+      return JSON.stringify({
+        config: buildCurrentConfig(),
+        draftBlocks: state.draftBlocks,
+        projTitle: document.getElementById("projTitleInput").value,
+        projSubtitle: document.getElementById("projSubtitleInput").value,
+        projSummary: document.getElementById("projSummaryInput").value,
+        projDate: document.getElementById("projDateInput").value,
+        projLayout: document.getElementById("projLayoutInput").value
+      });
+    }
+
+    function updateHistoryButtons() {
+      undoBtn.disabled = state.historyIndex <= 0;
+      redoBtn.disabled = state.historyIndex >= state.history.length - 1;
+    }
+
+    function pushHistory() {
+      if (state.isApplyingHistory) return;
+      const snap = captureSnapshot();
+      if (state.history[state.historyIndex] === snap) return;
+      state.history = state.history.slice(0, state.historyIndex + 1);
+      state.history.push(snap);
+      if (state.history.length > 40) state.history.shift();
+      state.historyIndex = state.history.length - 1;
+      updateHistoryButtons();
+    }
+
+    function restoreSnapshot(snapStr) {
+      state.isApplyingHistory = true;
+      try {
+        const snap = JSON.parse(snapStr);
+        applyConfigToDOM(snap.config);
+        persistConfig(snap.config);
+        state.draftBlocks = snap.draftBlocks || [];
+        document.getElementById("projTitleInput").value = snap.projTitle || "";
+        document.getElementById("projSubtitleInput").value = snap.projSubtitle || "";
+        document.getElementById("projSummaryInput").value = snap.projSummary || "";
+        document.getElementById("projDateInput").value = snap.projDate || "";
+        document.getElementById("projLayoutInput").value = snap.projLayout || "stack";
+        renderPostBlocksEditor();
+        renderAdminProjectList();
+        renderGallery();
+      } finally {
+        state.isApplyingHistory = false;
+        updateHistoryButtons();
+      }
+    }
+
+    function performUndo() {
+      if (state.historyIndex <= 0) return;
+      state.historyIndex--;
+      restoreSnapshot(state.history[state.historyIndex]);
+      showToast(state.lang === "ko" ? "되돌리기 완료" : "Undid change");
+    }
+
+    function performRedo() {
+      if (state.historyIndex >= state.history.length - 1) return;
+      state.historyIndex++;
+      restoreSnapshot(state.history[state.historyIndex]);
+      showToast(state.lang === "ko" ? "다시 실행 완료" : "Redid change");
+    }
+
+    undoBtn.addEventListener("click", performUndo);
+    redoBtn.addEventListener("click", performRedo);
+
+    document.addEventListener("keydown", (e) => {
+      if (customizeBackdrop.classList.contains("hidden")) return;
+      const isMod = e.metaKey || e.ctrlKey;
+      if (!isMod) return;
+      if (e.key.toLowerCase() === "z" && !e.shiftKey) {
+        e.preventDefault();
+        performUndo();
+      } else if ((e.key.toLowerCase() === "z" && e.shiftKey) || e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        performRedo();
+      }
+    });
+
+    let autoSaveTimer = null;
+    function triggerAutoSave() {
+      if (state.isApplyingHistory) return;
+      autoSaveStatus.textContent = state.lang === "ko" ? "저장 중..." : "Saving...";
+      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        const cfg = buildCurrentConfig();
+        state.isApplyingHistory = true;
+        try {
+          applyLocaleToDOM(state.locales[state.lang]);
+        } finally {
+          state.isApplyingHistory = false;
+        }
+        persistConfig(cfg);
+        renderGallery();
+        pushHistory();
+        const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        autoSaveStatus.textContent = state.lang === "ko" ? `자동 저장됨 (${t})` : `Auto-saved (${t})`;
+      }, 500);
+    }
+
+    [
+      "inputName", "inputRole", "inputEmail", "inputContactHero", "inputContactSub",
+      "inputContactLinkedin", "inputContactInstagram", "inputAboutHero", "inputAboutBio",
+      "inputHighlights", "inputSocialLinks", "projTitleInput", "projSubtitleInput", "projSummaryInput",
+      "projDateInput", "projLayoutInput"
+    ].forEach((id) => {
+      document.getElementById(id).addEventListener("input", triggerAutoSave);
+    });
+
+    document.getElementById("applyCustomizeBtn").addEventListener("click", () => {
+      const cfg = buildCurrentConfig();
+      applyConfigToDOM(cfg);
+      persistConfig(cfg);
+      renderGallery();
+      pushHistory();
+      customizeBackdrop.classList.add("hidden");
+      showToast(state.lang === "ko" ? "저장되었습니다" : "Saved & updated");
+    });
+
+    document.getElementById("inputGalleryLayout").addEventListener("change", () => {
+      triggerAutoSave();
+      showToast(state.lang === "ko" ? "레이아웃 변경됨" : "Layout updated");
+    });
+
+    // Naver-Blog-Style Block Editor
+    function renderPostBlocksEditor() {
+      const container = document.getElementById("postBlocksEditor");
+      container.innerHTML = "";
+
+      if (state.draftBlocks.length === 0) {
+        const hint = document.createElement("p");
+        hint.className = "text-xs text-neutral-500 py-3 text-center border border-dashed border-neutral-300 bg-white";
+        hint.textContent = state.lang === "ko"
+          ? "위의 버튼을 눌러 섹션(+ Subtitle, + Paragraph, + Image, + Quote, + Divider)을 추가하세요."
+          : "Add sections above (+ Subtitle, + Paragraph, + Image, + Quote, + Divider).";
+        container.appendChild(hint);
+        return;
+      }
+
+      state.draftBlocks.forEach((block, idx) => {
+        const card = document.createElement("div");
+        card.className = "border border-neutral-300 bg-white p-3 flex flex-col gap-2";
+
+        const header = document.createElement("div");
+        header.className = "flex items-center justify-between text-xs text-neutral-500";
+        const badge = document.createElement("span");
+        badge.className = "font-semibold uppercase";
+        badge.textContent = block.type;
+
+        const controls = document.createElement("div");
+        controls.className = "flex items-center gap-1";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.textContent = "↑";
+        upBtn.className = "border border-neutral-200 px-1.5 py-0.5 bg-white cursor-pointer";
+        upBtn.disabled = idx === 0;
+        upBtn.addEventListener("click", () => {
+          if (idx === 0) return;
+          const tmp = state.draftBlocks[idx - 1];
+          state.draftBlocks[idx - 1] = state.draftBlocks[idx];
+          state.draftBlocks[idx] = tmp;
+          renderPostBlocksEditor();
+          triggerAutoSave();
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.textContent = "↓";
+        downBtn.className = "border border-neutral-200 px-1.5 py-0.5 bg-white cursor-pointer";
+        downBtn.disabled = idx === state.draftBlocks.length - 1;
+        downBtn.addEventListener("click", () => {
+          if (idx >= state.draftBlocks.length - 1) return;
+          const tmp = state.draftBlocks[idx + 1];
+          state.draftBlocks[idx + 1] = state.draftBlocks[idx];
+          state.draftBlocks[idx] = tmp;
+          renderPostBlocksEditor();
+          triggerAutoSave();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.textContent = "×";
+        delBtn.className = "border border-red-200 text-red-600 px-1.5 py-0.5 bg-white cursor-pointer";
+        delBtn.addEventListener("click", () => {
+          state.draftBlocks.splice(idx, 1);
+          renderPostBlocksEditor();
+          triggerAutoSave();
+        });
+
+        let editorEl = null;
+
+        if (block.type === "heading" || block.type === "text" || block.type === "quote") {
+          const boldBtn = document.createElement("button");
+          boldBtn.type = "button";
+          boldBtn.textContent = "B";
+          boldBtn.title = "Bold (select text)";
+          boldBtn.className = "border border-neutral-200 bg-white px-2 py-0.5 text-xs font-bold cursor-pointer hover:bg-neutral-100";
+          boldBtn.addEventListener("mousedown", (e) => e.preventDefault());
+          boldBtn.addEventListener("click", () => {
+            if (!editorEl) return;
+            editorEl.focus();
+            document.execCommand("bold", false, null);
+            state.draftBlocks[idx].html = editorEl.innerHTML;
+            state.draftBlocks[idx].content = editorEl.innerText;
+            triggerAutoSave();
+          });
+
+          const italicBtn = document.createElement("button");
+          italicBtn.type = "button";
+          italicBtn.textContent = "I";
+          italicBtn.title = "Italic (select text)";
+          italicBtn.className = "border border-neutral-200 bg-white px-2 py-0.5 text-xs italic cursor-pointer hover:bg-neutral-100";
+          italicBtn.addEventListener("mousedown", (e) => e.preventDefault());
+          italicBtn.addEventListener("click", () => {
+            if (!editorEl) return;
+            editorEl.focus();
+            document.execCommand("italic", false, null);
+            state.draftBlocks[idx].html = editorEl.innerHTML;
+            state.draftBlocks[idx].content = editorEl.innerText;
+            triggerAutoSave();
+          });
+
+          const sizes = [
+            { px: "14px", label: "S" },
+            { px: "17px", label: "M" },
+            { px: "22px", label: "L" },
+            { px: "28px", label: "XL" }
+          ];
+          sizes.forEach((sz) => {
+            const sBtn = document.createElement("button");
+            sBtn.type = "button";
+            sBtn.textContent = sz.label;
+            sBtn.title = `Font Size ${sz.px} (select text)`;
+            sBtn.className = "border border-neutral-200 bg-white px-1.5 py-0.5 text-xs cursor-pointer hover:bg-neutral-100";
+            sBtn.addEventListener("mousedown", (e) => e.preventDefault());
+            sBtn.addEventListener("click", () => {
+              if (!editorEl) return;
+              const sel = window.getSelection();
+              if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+                showToast(state.lang === "ko" ? "크기를 바꿀 글자를 먼저 드래그하세요" : "Select text first to resize");
+                return;
+              }
+              const range = sel.getRangeAt(0);
+              if (!editorEl.contains(range.commonAncestorContainer)) return;
+              const span = document.createElement("span");
+              span.style.fontSize = sz.px;
+              span.appendChild(range.extractContents());
+              range.insertNode(span);
+              sel.removeAllRanges();
+              const newRange = document.createRange();
+              newRange.selectNodeContents(span);
+              sel.addRange(newRange);
+              state.draftBlocks[idx].html = editorEl.innerHTML;
+              state.draftBlocks[idx].content = editorEl.innerText;
+              triggerAutoSave();
+            });
+            controls.appendChild(sBtn);
+          });
+
+          controls.prepend(italicBtn);
+          controls.prepend(boldBtn);
+        }
+
+        controls.appendChild(upBtn);
+        controls.appendChild(downBtn);
+        controls.appendChild(delBtn);
+        header.appendChild(badge);
+        header.appendChild(controls);
+        card.appendChild(header);
+
+        if (block.type === "heading" || block.type === "text" || block.type === "quote") {
+          editorEl = document.createElement("div");
+          editorEl.contentEditable = "true";
+          editorEl.setAttribute("data-placeholder",
+            block.type === "heading"
+              ? "Section subtitle..."
+              : block.type === "quote"
+              ? "Quote or highlight..."
+              : "Write your story here (drag text to style B / I / S·M·L·XL)..."
+          );
+          const baseCls =
+            block.type === "heading"
+              ? "text-xl font-bold"
+              : block.type === "quote"
+              ? "text-lg italic border-l-2 border-l-neutral-800 pl-3"
+              : "text-base min-h-[100px]";
+          editorEl.className = `rich-editor border border-neutral-200 px-3 py-2 w-full outline-none focus:border-neutral-500 whitespace-pre-wrap ${baseCls}`;
+          if (block.html !== undefined) {
+            editorEl.innerHTML = block.html;
+          } else {
+            editorEl.textContent = block.content || "";
+          }
+          editorEl.addEventListener("input", () => {
+            state.draftBlocks[idx].html = editorEl.innerHTML;
+            state.draftBlocks[idx].content = editorEl.innerText;
+            triggerAutoSave();
+          });
+          card.appendChild(editorEl);
+        } else if (block.type === "image") {
+          const wrap = document.createElement("div");
+          wrap.className = "flex items-center gap-3";
+          const img = document.createElement("img");
+          img.src = block.src;
+          img.alt = "Block";
+          img.className = "h-14 w-14 object-cover bg-neutral-100 flex-shrink-0";
+          const cap = document.createElement("input");
+          cap.type = "text";
+          cap.value = block.caption || "";
+          cap.placeholder = "Image caption...";
+          cap.className = "flex-1 border border-neutral-200 px-2.5 py-1.5 text-xs";
+          cap.addEventListener("input", (e) => {
+            state.draftBlocks[idx].caption = e.target.value;
+            triggerAutoSave();
+          });
+          wrap.appendChild(img);
+          wrap.appendChild(cap);
+          card.appendChild(wrap);
+        } else if (block.type === "divider") {
+          const line = document.createElement("div");
+          line.className = "border-t border-neutral-300 my-1";
+          card.appendChild(line);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("addHeadingBlockBtn").addEventListener("click", () => {
+      state.draftBlocks.push({ type: "heading", content: "" });
+      renderPostBlocksEditor();
+      pushHistory();
+    });
+    document.getElementById("addTextBlockBtn").addEventListener("click", () => {
+      state.draftBlocks.push({ type: "text", content: "" });
+      renderPostBlocksEditor();
+      pushHistory();
+    });
+    document.getElementById("addQuoteBlockBtn").addEventListener("click", () => {
+      state.draftBlocks.push({ type: "quote", content: "" });
+      renderPostBlocksEditor();
+      pushHistory();
+    });
+    document.getElementById("addDividerBlockBtn").addEventListener("click", () => {
+      state.draftBlocks.push({ type: "divider" });
+      renderPostBlocksEditor();
+      pushHistory();
+    });
+    document.getElementById("addImageBlockBtn").addEventListener("click", () => {
+      document.getElementById("blockImageFileInput").click();
+    });
+    document.getElementById("blockImageFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.draftBlocks.push({ type: "image", src: ev.target.result, caption: "" });
+        renderPostBlocksEditor();
+        triggerAutoSave();
+        e.target.value = "";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetPostEditor() {
+      state.editingPostIndex = null;
+      state.draftFinalImage = null;
+      state.draftBlocks = [{ type: "text", content: "" }];
+      document.getElementById("postEditorHeading").textContent = I18N[state.lang].newPost;
+      document.getElementById("cancelEditPostBtn").classList.add("hidden");
+      document.getElementById("projTitleInput").value = "";
+      document.getElementById("projSubtitleInput").value = "";
+      document.getElementById("projSummaryInput").value = "";
+      document.getElementById("projDateInput").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("projLayoutInput").value = "stack";
+      document.getElementById("projImageInput").value = "";
+      renderPostBlocksEditor();
+    }
+
+    document.getElementById("projImageInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          state.draftFinalImage = {
+            src: ev.target.result,
+            ratio: img.naturalWidth / (img.naturalHeight || 1),
+            defaultTitle: file.name.replace(/\.[^/.]+$/, "")
+          };
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("cancelEditPostBtn").addEventListener("click", resetPostEditor);
+
+    function savePost(isDraft) {
+      const titleVal = document.getElementById("projTitleInput").value.trim();
+      const subtitleVal = document.getElementById("projSubtitleInput").value.trim();
+      const summaryVal = document.getElementById("projSummaryInput").value.trim();
+      const dateVal = document.getElementById("projDateInput").value || new Date().toISOString().slice(0, 10);
+      const layoutVal = document.getElementById("projLayoutInput").value || "stack";
+      const cleanBlocks = state.draftBlocks.map((b) => ({ ...b }));
+
+      if (state.editingPostIndex !== null) {
+        const existing = state.images[state.editingPostIndex];
+        existing.title = titleVal || existing.title;
+        existing.subtitle = subtitleVal;
+        existing.summary = summaryVal;
+        existing.date = dateVal;
+        existing.layout = layoutVal;
+        existing.archived = isDraft;
+        if (state.draftFinalImage) {
+          existing.src = state.draftFinalImage.src;
+          existing.ratio = state.draftFinalImage.ratio;
+        }
+        existing.blocks = cleanBlocks;
+        showToast(isDraft ? (state.lang === "ko" ? "임시저장되었습니다" : "Saved as draft") : (state.lang === "ko" ? "포스트가 수정 및 공개되었습니다" : "Post updated & published"));
+      } else {
+        if (!state.draftFinalImage && !isDraft) {
+          showToast(state.lang === "ko" ? "최종 작업물 이미지를 선택해 주세요" : "Please select a Final Artwork image");
+          return;
+        }
+        const coverSrc = state.draftFinalImage ? state.draftFinalImage.src : makePlaceholder(titleVal || "Draft", 600, 800, "#E5E5E5");
+        const coverRatio = state.draftFinalImage ? state.draftFinalImage.ratio : 0.75;
+        state.images.unshift({
+          id: "proj_" + Date.now(),
+          src: coverSrc,
+          title: titleVal || (state.draftFinalImage && state.draftFinalImage.defaultTitle) || "Untitled",
+          subtitle: subtitleVal,
+          summary: summaryVal,
+          date: dateVal,
+          layout: layoutVal,
+          ratio: coverRatio,
+          archived: isDraft,
+          blocks: cleanBlocks
+        });
+        showToast(isDraft ? (state.lang === "ko" ? "임시저장되었습니다" : "Saved as draft") : (state.lang === "ko" ? "포스트가 공개되었습니다" : "Post published"));
+      }
+
+      const cfg = buildCurrentConfig();
+      persistConfig(cfg);
+      renderAdminProjectList();
+      renderGallery();
+      resetPostEditor();
+      pushHistory();
+    }
+
+    document.getElementById("saveDraftBtn").addEventListener("click", () => savePost(true));
+    document.getElementById("addProjectBtn").addEventListener("click", () => savePost(false));
+
+    function renderAdminProjectList() {
+      const listEl = document.getElementById("adminProjectList");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+      state.images.forEach((proj, idx) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 border border-neutral-200 p-2 text-xs";
+
+        const left = document.createElement("div");
+        left.className = "flex items-center gap-2 min-w-0";
+        const thumb = document.createElement("img");
+        thumb.src = proj.src;
+        thumb.alt = proj.title;
+        thumb.className = "h-10 w-10 object-cover flex-shrink-0 bg-neutral-100";
+
+        const meta = document.createElement("div");
+        meta.className = "min-w-0";
+        const titleEl = document.createElement("div");
+        titleEl.className = "font-medium truncate";
+        titleEl.textContent = proj.title || "Untitled";
+        const statusEl = document.createElement("div");
+        statusEl.className = proj.archived ? "text-amber-700" : "text-emerald-700";
+        statusEl.textContent = proj.archived
+          ? (state.lang === "ko" ? "임시저장 / 아카이브" : "Draft / Archived")
+          : (state.lang === "ko" ? "공개됨" : "Public");
+        meta.appendChild(titleEl);
+        meta.appendChild(statusEl);
+        left.appendChild(thumb);
+        left.appendChild(meta);
+
+        const actions = document.createElement("div");
+        actions.className = "flex items-center gap-1 flex-shrink-0";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => {
+          state.editingPostIndex = idx;
+          state.draftFinalImage = null;
+          state.draftBlocks = getNormalizedBlocks(proj).map((b) => ({ ...b }));
+          document.getElementById("postEditorHeading").textContent = state.lang === "ko" ? "포스트 수정" : "Edit Post";
+          document.getElementById("cancelEditPostBtn").classList.remove("hidden");
+          document.getElementById("projTitleInput").value = proj.title || "";
+          document.getElementById("projSubtitleInput").value = proj.subtitle || "";
+          document.getElementById("projSummaryInput").value = proj.summary || "";
+          document.getElementById("projDateInput").value = proj.date || "";
+          document.getElementById("projLayoutInput").value = proj.layout || "stack";
+          renderPostBlocksEditor();
+        });
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "border border-neutral-300 px-2 py-1 text-xs cursor-pointer bg-white";
+        toggleBtn.textContent = proj.archived ? "Publish" : "Archive";
+        toggleBtn.addEventListener("click", () => {
+          state.images[idx].archived = !state.images[idx].archived;
+          const cfg = buildCurrentConfig();
+          persistConfig(cfg);
+          renderAdminProjectList();
+          renderGallery();
+          pushHistory();
+          showToast(state.images[idx].archived ? "Moved to Archive" : "Published to gallery");
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "border border-red-200 text-red-600 px-2 py-1 text-xs cursor-pointer bg-white";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => {
+          state.images.splice(idx, 1);
+          const cfg = buildCurrentConfig();
+          persistConfig(cfg);
+          renderAdminProjectList();
+          renderGallery();
+          pushHistory();
+          showToast("Post deleted");
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(toggleBtn);
+        actions.appendChild(delBtn);
+        row.appendChild(left);
+        row.appendChild(actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+      const cfg = buildCurrentConfig();
+      applyConfigToDOM(cfg);
+      persistConfig(cfg);
+      customizeBackdrop.classList.add("hidden");
+
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("index.html downloaded");
+    });
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (state.view === "home") renderGallery();
+      }, 100);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const embedded = getEmbeddedConfig();
+      let saved = null;
+      try {
+        const raw = localStorage.getItem("portfolio_saved_config");
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+      const initialCfg = saved || embedded;
+      try {
+        const savedLang = localStorage.getItem("portfolio_lang");
+        if (savedLang) initialCfg.lang = savedLang;
+      } catch (e) {}
+      applyConfigToDOM(initialCfg);
+      let wt = null;
+      try {
+        wt = localStorage.getItem("portfolio_wada_theme");
+      } catch (e) {}
+      applyWadaTheme(wt || initialCfg.wadaTheme || activeWadaId || "152");
+      resetPostEditor();
+      renderAdminProjectList();
+      renderGallery();
+      pushHistory();
+    });
+  </script>
+
+</body></html>
